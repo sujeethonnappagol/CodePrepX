@@ -38,7 +38,7 @@ const emailSchema=z.string().trim().email('Enter a valid email address.').max(25
 const passwordSchema=z.string().min(8,'Password must be at least 8 characters.').max(128,'Password must be at most 128 characters.').regex(/[A-Z]/,'Password must include an uppercase letter.').regex(/[a-z]/,'Password must include a lowercase letter.').regex(/[0-9]/,'Password must include a number.').regex(/[^A-Za-z0-9]/,'Password must include a special character.');
 const registerInput=z.object({name:z.string().trim().min(3,'Full name must be at least 3 characters.').max(100,'Full name must be at most 100 characters.'),email:emailSchema,password:passwordSchema,confirmPassword:z.string().min(1,'Confirm your password.')}).refine(data=>data.password===data.confirmPassword,{path:['confirmPassword'],message:'Passwords do not match.'});
 const loginInput=z.object({email:emailSchema,password:z.string().min(1,'Password is required.').max(128,'Password is too long.'),remember:z.boolean().optional()});
-const escapeRegex=value=>String(value).replace(/[.*+?^${}()|[\]\\]/g,char=>String.fromCharCode(92)+char);app.get('/api/health',(req,res)=>res.json({ok:true,db:mongoose.connection.readyState===1?'connected':'disconnected'}));
+const escapeRegex=value=>String(value).replace(/[.*+?^${}()|[\]\\]/g,char=>String.fromCharCode(92)+char);app.get('/api/health',(req,res)=>{const connected=mongoose.connection.readyState===1;res.status(connected?200:503).json({ok:connected,db:connected?'connected':'disconnected'})});
 app.post('/api/auth/register',asyncRoute(async(req,res)=>{const input=registerInput.parse(req.body);const user=await User.create({name:input.name,email:input.email,passwordHash:await bcrypt.hash(input.password,12),role:'student'});signIn(res,user);res.status(201).json({user:{id:user.id,name:user.name,email:user.email,role:user.role}})}));
 app.post('/api/auth/login',asyncRoute(async(req,res)=>{const input=loginInput.parse(req.body);const user=await User.findOne({email:input.email}).select('+passwordHash');if(!user||!user.isActive||!user.passwordHash||!await bcrypt.compare(input.password,user.passwordHash))return res.status(401).json({message:'Invalid email or password'});signIn(res,user,input.remember!==false);res.json({user:{id:user.id,name:user.name,email:user.email,role:user.role}})}));
 app.get('/api/auth/providers',(req,res)=>res.json({google:!!(process.env.GOOGLE_CLIENT_ID&&process.env.GOOGLE_CLIENT_SECRET&&process.env.GOOGLE_CALLBACK_URL),github:!!(process.env.GITHUB_CLIENT_ID&&process.env.GITHUB_CLIENT_SECRET&&process.env.GITHUB_CALLBACK_URL)}));
@@ -97,8 +97,8 @@ app.get('/api/admin/analytics',authenticate,admin,asyncRoute(async(req,res)=>{co
 
 app.use((err,req,res,next)=>{if(res.headersSent)return next(err);if(err?.name==='ZodError')return res.status(400).json({message:err.issues?.[0]?.message||'Invalid request.'});if(err?.name==='ValidationError')return res.status(400).json({message:Object.values(err.errors||{})[0]?.message||'Invalid data.'});if(err?.name==='CastError'||err?.type==='entity.parse.failed')return res.status(400).json({message:'Invalid request data.'});if(err?.code===11000){const emailConflict=!!err.keyPattern?.email;return res.status(409).json({message:emailConflict?'An account with this email already exists.':'A record with these details already exists.'})}console.error('Request failed:',err?.message||'Unknown error');res.status(Number(err?.status)>=400&&Number(err.status)<500?Number(err.status):500).json({message:Number(err?.status)>=400&&Number(err.status)<500?err.message:'An unexpected server error occurred.'})});
 
-const server = app.listen(PORT, () => {
-  console.log(`CodePrepX API listening on http://localhost:${PORT}`);
+const server = app.listen(PORT, '0.0.0.0', () => {
+  console.log(`CodePrepX API listening on port ${PORT}`);
 });
 
 if (!process.env.MONGODB_URI) {

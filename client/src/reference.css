@@ -152,11 +152,11 @@ body{min-width:360px;background:#0b1016}
 .app .source-lc{color:#f26a21;font-size:8px}.app .source-gfg{color:#168a4a;font-size:7px}.app .source-search{color:#4285f4;font-size:14px}
 .app .problem-action{position:relative;width:42px;height:42px;display:grid;place-items:center;border:1px solid #2c3430;border-radius:11px;background:#0d1110;color:#a0aaa4;text-decoration:none;cursor:pointer}
 .app .problem-action:hover{border-color:#4d5b51;background:#171d19}
-.app .leetcode-action{color:#f5a000}.app .link-action{color:#20c96b}.app .youtube-action{color:#ff1414}.app .hint-action.active{color:#ffc400}.app .bookmark-action.active,.app .note-action{color:#20c96b}
-.app .bookmark-action.active svg{fill:rgba(32,201,107,.2)}
+.app .leetcode-action{color:#f5a000}.app .youtube-action{color:#ff1414}
+
 .app .note-action:after{content:"";position:absolute;right:2px;top:2px;width:9px;height:9px;border:1px solid #0d1110;border-radius:50%;background:#20c96b}
 .app .question-inline-hint{grid-column:3/-1;display:flex;align-items:center;gap:8px;margin:0;padding:2px 0 7px;color:#9aa8a0;font-size:12px}
 .app .question-inline-hint svg{color:#20c96b;flex:none}
 .app .sheet-problem .problem-check{grid-column:1;grid-row:1;width:32px;height:32px}
 @media(max-width:1050px){.app .sheet-problem{grid-template-columns:30px 20px minmax(100px,1fr) auto auto}.app .problem-actions{gap:4px}.app .problem-action{width:36px;height:36px}.app .problem-sources{display:none}}
-@media(max-width:600px){.app .sheet-problem{grid-template-columns:28px 18px minmax(80px,1fr) auto;gap:6px;padding:9px 4px}.app .sheet-problem .difficulty{min-width:48px;font-size:10px;padding:6px}.app .problem-actions{grid-column:3/-1;justify-content:flex-end}.app .problem-action{width:34px;height:34px}.app .problem-actions .leetcode-action,.app .problem-actions .link-action,.app .problem-actions .youtube-action{display:none}.app .question-inline-hint{grid-column:3/-1}}
+@media(max-width:600px){.app .sheet-problem{grid-template-columns:28px 18px minmax(80px,1fr) auto;gap:6px;padding:9px 4px}.app .sheet-problem .difficulty{min-width:48px;font-size:10px;padding:6px}.app .problem-actions{grid-column:3/-1;justify-content:flex-end}.app .problem-action{width:34px;height:34px}.app .question-inline-hint{grid-column:3/-1}}

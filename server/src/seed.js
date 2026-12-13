@@ -1,6 +1,6 @@
 import 'dotenv/config';import mongoose from 'mongoose';import bcrypt from 'bcryptjs';import {readFileSync} from 'node:fs';
 const adminEmail=String(process.env.ADMIN_EMAIL||'').trim().toLowerCase(),adminPassword=String(process.env.ADMIN_PASSWORD||'');
-if(adminEmail==='admin@example.com'||adminPassword==='replace-with-a-unique-password'||(adminEmail&&adminPassword.length<12))throw new Error('Set a real ADMIN_EMAIL and a unique ADMIN_PASSWORD of at least 12 characters in server/.env before seeding.');
+const adminConfigured=Boolean(adminEmail&&adminPassword&&adminEmail!=='admin@example.com'&&adminPassword!=='replace-with-a-unique-password'&&adminPassword.length>=12);if(!adminConfigured&&(adminEmail||adminPassword))console.log('Skipping admin account update: configure a real ADMIN_EMAIL and an ADMIN_PASSWORD of at least 12 characters to update it.');
 if(!process.env.MONGODB_URI)throw new Error('MONGODB_URI is required in server/.env before seeding.');
 await mongoose.connect(process.env.MONGODB_URI);
 const Topic=mongoose.model('Topic',new mongoose.Schema({title:String,description:String,order:Number,isPublished:Boolean}));
@@ -39,5 +39,5 @@ const sheetProblemIds=await Problem.find({slug:{$in:sheetSlugs}}).distinct('_id'
 for(const item of all.values())if(!sheetSlugs.includes(item.slug))await Problem.updateOne({slug:item.slug},{$set:{isPublished:false}});
 await sheet.findOneAndUpdate({title:'Pattern Wise Sheet'},{$set:{description:'The complete pattern-wise DSA question collection.',isPublished:true,problems:sheetProblemIds}},{upsert:true});
 for(const title of ['Last Minute 100','Beginner DSA Sheet','Company-wise Interview Sheet','Advanced DSA Sheet'])await sheet.findOneAndUpdate({title},{$set:{description:'Curated CodePrepX practice collection.',isPublished:true,problems:await Problem.find().distinct('_id')}},{upsert:true});
-if(process.env.ADMIN_EMAIL&&process.env.ADMIN_PASSWORD){const email=process.env.ADMIN_EMAIL.toLowerCase();const passwordHash=await bcrypt.hash(process.env.ADMIN_PASSWORD,12);await User.findOneAndUpdate({email},{$set:{name:process.env.ADMIN_NAME||'CodePrepX Admin',email,passwordHash,role:'admin',isActive:true}},{upsert:true,new:true});console.log('Admin account configured from environment.')};
+if(adminConfigured){const email=adminEmail;const passwordHash=await bcrypt.hash(process.env.ADMIN_PASSWORD,12);await User.findOneAndUpdate({email},{$set:{name:process.env.ADMIN_NAME||'CodePrepX Admin',email,passwordHash,role:'admin',isActive:true}},{upsert:true,new:true});console.log('Admin account configured from environment.')};
 console.log('Seeded '+sheetTopics.size+' sheet topics, '+sheetPatterns.size+' sheet patterns, and '+sheetEntryCount+' pattern-wise question entries (plus '+all.size+' baseline questions).');await mongoose.disconnect();

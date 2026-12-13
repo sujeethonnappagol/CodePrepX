@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.env.local
+.env.*
+!.env.example
+client_secret*.json
+credentials*.json
+*.pem
+*.tsbuildinfo
+.DS_Store
+*.log

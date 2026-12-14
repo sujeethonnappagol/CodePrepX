@@ -8,6 +8,7 @@ const emptyQuestion: Row = { title: '', slug: '', difficulty: 'Easy', problemSta
 export default function AdminQuestions() {
   const [topics, setTopics] = useState<Row[]>([]);
   const [patterns, setPatterns] = useState<Row[]>([]);
+  const [topicQuestions, setTopicQuestions] = useState<Row[]>([]);
   const [questions, setQuestions] = useState<Row[]>([]);
   const [topicId, setTopicId] = useState('');
   const [patternId, setPatternId] = useState('');
@@ -16,11 +17,54 @@ export default function AdminQuestions() {
   const [editing, setEditing] = useState<string | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [loadingQuestions, setLoadingQuestions] = useState(false);
   const [message, setMessage] = useState('');
 
   const selectedTopic = topics.find(topic => topic._id === topicId);
   const selectedPattern = patterns.find(pattern => pattern._id === patternId);
   const matchingPatterns = patterns.filter(pattern => (pattern.topicId?._id || pattern.topicId) === topicId);
+
+  function referenceId(value: any) {
+    return String(value?._id || value || '');
+  }
+
+  async function fetchTopicQuestions(selectedTopicId: string) {
+    const pageSize = 100;
+    const firstPage = await api.get('/admin/problems', { params: { topicId: selectedTopicId, page: 1, limit: pageSize } });
+    const firstItems: Row[] = Array.isArray(firstPage.data) ? firstPage.data : firstPage.data.items || [];
+    const total = Number(firstPage.data?.total) || firstItems.length;
+    const allItems = [...firstItems];
+    const pageCount = Math.ceil(total / pageSize);
+    for (let page = 2; page <= pageCount; page++) {
+      const response = await api.get('/admin/problems', { params: { topicId: selectedTopicId, page, limit: pageSize } });
+      const items: Row[] = Array.isArray(response.data) ? response.data : response.data.items || [];
+      allItems.push(...items);
+      if (items.length < pageSize) break;
+    }
+    return allItems.filter(question => referenceId(question.topicId) === selectedTopicId);
+  }
+
+  function applyTopicCounts(topicRows: Row[], selectedTopicId: string) {
+    setTopics(current => current.map(topic => topic._id === selectedTopicId ? { ...topic, questionCount: topicRows.length } : topic));
+    setPatterns(current => current.map(pattern => referenceId(pattern.topicId) === selectedTopicId
+      ? { ...pattern, questionCount: topicRows.filter(question => referenceId(question.topicId) === selectedTopicId && referenceId(question.patternId) === pattern._id).length }
+      : pattern));
+  }
+
+  function questionsForPattern(topicRows: Row[], selectedTopicId: string, selectedPatternId: string, searchText = '') {
+    const normalizedSearch = searchText.trim().toLowerCase();
+    return topicRows.filter(question => referenceId(question.topicId) === selectedTopicId
+      && referenceId(question.patternId) === selectedPatternId
+      && String(question.title || '').toLowerCase().includes(normalizedSearch));
+  }
+
+  async function refreshSelectedTopic() {
+    if (!topicId) return;
+    const topicRows = await fetchTopicQuestions(topicId);
+    setTopicQuestions(topicRows);
+    applyTopicCounts(topicRows, topicId);
+    setQuestions(questionsForPattern(topicRows, topicId, patternId, search));
+  }
 
   useEffect(() => {
     Promise.all([api.get('/admin/topics'), api.get('/admin/patterns')])
@@ -39,6 +83,13 @@ export default function AdminQuestions() {
     setFormOpen(false);
     setEditing(null);
     setMessage('');
+    try {
+      const topicRows = await fetchTopicQuestions(topic._id);
+      setTopicQuestions(topicRows);
+      applyTopicCounts(topicRows, topic._id);
+    } catch (error: any) {
+      setMessage(error.response?.data?.message || 'Could not load this topic’s subtopic counts.');
+    }
   }
 
   async function openPattern(pattern: Row) {
@@ -47,18 +98,22 @@ export default function AdminQuestions() {
     setFormOpen(false);
     setEditing(null);
     setMessage('');
+    setLoadingQuestions(true);
     try {
-      const response = await api.get('/admin/problems', { params: { topicId, patternId: pattern._id, page: 1, limit: 100 } });
-      setQuestions(response.data.items || []);
+      const topicRows = await fetchTopicQuestions(topicId);
+      setTopicQuestions(topicRows);
+      applyTopicCounts(topicRows, topicId);
+      setQuestions(questionsForPattern(topicRows, topicId, pattern._id));
     } catch (error: any) {
       setMessage(error.response?.data?.message || 'Could not load questions for this subtopic.');
+    } finally {
+      setLoadingQuestions(false);
     }
   }
 
   async function loadQuestions(searchText = search) {
-    if (!topicId) return;
-    const response = await api.get('/admin/problems', { params: { topicId, patternId, search: searchText, page: 1, limit: 100 } });
-    setQuestions(response.data.items || []);
+    if (!topicId || !patternId) return;
+    setQuestions(questionsForPattern(topicQuestions, topicId, patternId, searchText));
   }
 
   function change(key: string, value: any) {
@@ -124,7 +179,7 @@ export default function AdminQuestions() {
       setEditing(null);
       setForm({ ...emptyQuestion, topicId });
       setMessage('Question saved.');
-      await Promise.all([loadQuestions(), api.get('/admin/topics').then(response => setTopics(response.data)), api.get('/admin/patterns').then(response => setPatterns(response.data))]);
+      await refreshSelectedTopic();
     } catch (error: any) {
       setMessage(error.response?.data?.message || error.message || 'Could not save this question. Check the examples JSON and required fields.');
     } finally {
@@ -137,7 +192,7 @@ export default function AdminQuestions() {
     try {
       await api.delete(`/problems/${question._id}`);
       setMessage('Question deleted.');
-      await Promise.all([loadQuestions(), api.get('/admin/topics').then(response => setTopics(response.data)), api.get('/admin/patterns').then(response => setPatterns(response.data))]);
+      await refreshSelectedTopic();
     } catch (error: any) {
       setMessage(error.response?.data?.message || 'Could not delete this question.');
     }
@@ -146,6 +201,7 @@ export default function AdminQuestions() {
   function backToTopics() {
     setTopicId('');
     setPatternId('');
+    setTopicQuestions([]);
     setQuestions([]);
     setSearch('');
     setFormOpen(false);
@@ -227,7 +283,8 @@ export default function AdminQuestions() {
           </div>
           <div className="admin-sheet-actions"><button className="outline-button" type="button" onClick={() => editQuestion(question)}><Pencil size={14}/>Edit</button><button className="outline-button danger" type="button" onClick={() => removeQuestion(question)}><Trash2 size={14}/>Delete</button></div>
         </article>)}
-        {questions.length === 0 && !formOpen && <div className="admin-sheet-empty"><BookOpen size={26}/><b>No questions in {selectedPattern.title} yet</b><span>Add the first question to this subtopic.</span><button className="primary-button" type="button" onClick={startNewQuestion}><Plus size={16}/>Add Question</button></div>}
+        {loadingQuestions && <p className="muted" role="status">Loading questions for {selectedPattern.title}...</p>}
+        {!loadingQuestions && questions.length === 0 && !formOpen && <div className="admin-sheet-empty"><BookOpen size={26}/><b>No questions in {selectedPattern.title} yet</b><span>Add the first question to this subtopic.</span><button className="primary-button" type="button" onClick={startNewQuestion}><Plus size={16}/>Add Question</button></div>}
       </div>
     </>}
   </section>;

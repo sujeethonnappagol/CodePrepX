@@ -231,3 +231,10 @@ body{min-width:360px;background:#0b1016}
 .admin-sidebar .sidebar-bottom .profile>button:hover{border-color:#3d7052;background:#14271c;color:#85efaa}
 .admin-sidebar .sidebar-bottom .profile>button:focus-visible,.admin-sidebar .side-link:focus-visible{outline:2px solid #20c96b;outline-offset:2px}
 @media(max-width:850px){.admin-sidebar{gap:7px}.admin-sidebar .brand{align-self:center;margin:0 auto 22px}.admin-sidebar .brand>b,.admin-sidebar .side-label,.admin-sidebar .side-link{font-size:0}.admin-sidebar .brand>b small{display:none}.admin-sidebar .side-link{width:46px;height:46px;min-height:46px;justify-content:center;padding:0;margin:0;border-color:transparent}.admin-sidebar .side-link svg{width:20px;height:20px;flex:0 0 20px}.admin-sidebar .sidebar-bottom{display:flex;justify-content:center;padding-top:12px}.admin-sidebar .sidebar-bottom .profile{width:auto;padding:0;border:0;background:transparent}.admin-sidebar .sidebar-bottom .profile>span,.admin-sidebar .sidebar-bottom .profile>button{display:none}}
+
+/* Give the compact student rail clearer breathing room. */
+.app .sidebar .side-link{width:50px;height:50px;margin:0 0 9px;border-radius:15px;transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+.app .sidebar .side-link svg{width:21px;height:21px}
+.app .sidebar .side-link.active{color:#42df81;background:linear-gradient(145deg,#103b23,#10251a);box-shadow:inset 3px 0 #20c96b,0 5px 14px rgba(0,0,0,.18)}
+.app .sidebar .side-link:hover:not(.active){color:#b7c8bd;background:#131b16;box-shadow:inset 0 0 0 1px #26362b}
+@media(max-width:600px){.app .sidebar .side-link{width:46px;height:46px;margin-bottom:8px;border-radius:14px}.app .sidebar .side-link svg{width:19px;height:19px}}

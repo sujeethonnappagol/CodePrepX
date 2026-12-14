@@ -209,3 +209,25 @@ body{min-width:360px;background:#0b1016}
 .app .progress-footnote{border-color:#26342b;background:#101713;color:#20c96b}
 .app .progress-footnote b{color:#e1eee5}
 @media(max-width:850px){.app .progress-card{box-shadow:0 12px 32px rgba(0,0,0,.18)}}
+
+/* Admin navigation: restore a readable desktop layout and profile block. */
+.admin-sidebar{gap:4px}
+.admin-sidebar .brand{align-self:flex-start;align-items:center;gap:11px;margin:0 0 30px 7px;min-height:48px}
+.admin-sidebar .brand>b{display:block;color:#edf4fb;font-size:17px;line-height:1.1;letter-spacing:-.45px}
+.admin-sidebar .brand>b small{display:block;margin-top:5px;color:#82e8ef;font-size:9px;letter-spacing:2px}
+.admin-sidebar .side-label{display:block;margin:0 11px 8px;color:#708797;font-size:10px;letter-spacing:1.2px}
+.admin-sidebar .side-link{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;height:auto;min-height:47px;padding:11px 13px;margin:3px 0;border:1px solid transparent;border-radius:12px;color:#a8bac8;font-size:13px;line-height:1.35;text-align:left;text-decoration:none;white-space:normal;flex:0 0 auto;transition:background .16s ease,border-color .16s ease,color .16s ease}
+.admin-sidebar .side-link svg{width:19px;height:19px;flex:0 0 19px;color:#91a9b9}
+.admin-sidebar .side-link:hover{background:#13232c;border-color:#1c3845;color:#effbff}
+.admin-sidebar .side-link.active{background:linear-gradient(100deg,#123324,#14251d);border-color:#20563a;color:#69e69b;box-shadow:inset 3px 0 #20c96b}
+.admin-sidebar .side-link.active svg{color:#20c96b}
+.admin-sidebar .sidebar-bottom{width:100%;margin-top:auto;padding-top:16px;border-top:1px solid #20313a}
+.admin-sidebar .sidebar-bottom .profile{display:flex;align-items:center;gap:11px;width:100%;min-width:0;margin:0;padding:11px 10px;border:1px solid #253741;border-radius:14px;background:linear-gradient(135deg,#111e26,#10171d);color:#aebfca}
+.admin-sidebar .sidebar-bottom .profile>i{width:38px;height:38px;flex:0 0 38px;border:1px solid #3d3858;background:#29243e;color:#d6ccff;font-size:15px;font-weight:700}
+.admin-sidebar .sidebar-bottom .profile>span{display:grid;flex:1;gap:4px;min-width:0}
+.admin-sidebar .sidebar-bottom .profile b{overflow:hidden;color:#eaf2f6;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.admin-sidebar .sidebar-bottom .profile small{color:#8498a5;font-size:10px}
+.admin-sidebar .sidebar-bottom .profile>button{flex:0 0 auto;padding:7px 9px;border:1px solid #30434e;border-radius:9px;background:#17232b;color:#a9bdc9;font-size:10px;font-weight:650;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.admin-sidebar .sidebar-bottom .profile>button:hover{border-color:#3d7052;background:#14271c;color:#85efaa}
+.admin-sidebar .sidebar-bottom .profile>button:focus-visible,.admin-sidebar .side-link:focus-visible{outline:2px solid #20c96b;outline-offset:2px}
+@media(max-width:850px){.admin-sidebar{gap:7px}.admin-sidebar .brand{align-self:center;margin:0 auto 22px}.admin-sidebar .brand>b,.admin-sidebar .side-label,.admin-sidebar .side-link{font-size:0}.admin-sidebar .brand>b small{display:none}.admin-sidebar .side-link{width:46px;height:46px;min-height:46px;justify-content:center;padding:0;margin:0;border-color:transparent}.admin-sidebar .side-link svg{width:20px;height:20px;flex:0 0 20px}.admin-sidebar .sidebar-bottom{display:flex;justify-content:center;padding-top:12px}.admin-sidebar .sidebar-bottom .profile{width:auto;padding:0;border:0;background:transparent}.admin-sidebar .sidebar-bottom .profile>span,.admin-sidebar .sidebar-bottom .profile>button{display:none}}

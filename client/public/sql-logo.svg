@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 132" role="img" aria-label="SQL database">
+  <path fill="#000" d="M10 40c0-10 23-18 51-18s51 8 51 18v17c0 10-23 18-51 18S10 67 10 57V40Zm0 28c10 9 30 14 51 14s41-5 51-14v18c0 10-23 18-51 18s-51-8-51-18V68Zm0 28c10 9 30 14 51 14s41-5 51-14v13c0 10-23 18-51 18s-51-8-51-18V96Z"/>
+  <ellipse cx="61" cy="40" fill="#000" rx="51" ry="18"/>
+  <circle cx="99" cy="43" r="39" fill="#000"/>
+  <text x="99" y="51" fill="#fff" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">SQL</text>
+</svg>

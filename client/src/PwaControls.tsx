@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
+import { useLocation } from 'react-router-dom';
 import { Download, RefreshCw, WifiOff, X } from 'lucide-react';
 import { pendingProgressCount } from './offlineProgress';
 
 type InstallPrompt = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }> };
 
 export default function PwaControls() {
+  const isAdmin = useLocation().pathname.startsWith('/admin');
   const [install, setInstall] = useState<InstallPrompt | null>(null);
   const [offline, setOffline] = useState(!navigator.onLine);
   const [queued, setQueued] = useState(pendingProgressCount());
@@ -33,7 +35,7 @@ export default function PwaControls() {
 
   const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) && !(window as any).navigator.standalone;
   return <div className="pwa-controls">
-    {(offline || offlineReady) && <div className="pwa-notice"><WifiOff size={14}/>{offline ? 'Offline. Cached learning pages may still be available.' : 'CodePrepX is ready for offline access.'}</div>}
+    {(offline || offlineReady) && <div className="pwa-notice"><WifiOff size={14}/>{offline ? isAdmin ? 'Offline. Admin data requires a connection.' : 'Offline. Cached learning pages may still be available.' : 'CodePrepX is ready for offline access.'}</div>}
     {needRefresh && <div className="pwa-notice"><span>A new version is ready.</span><button onClick={() => updateServiceWorker(true)}><RefreshCw size={14}/> Update</button></div>}
     {queued > 0 && <div className="pwa-notice"><span>{queued} progress change{queued === 1 ? '' : 's'} waiting to sync.</span></div>}
     {iosHelp && <div className="pwa-modal-backdrop" onClick={() => setIosHelp(false)}><section className="pwa-modal" onClick={e => e.stopPropagation()}><button className="pwa-close" onClick={() => setIosHelp(false)} aria-label="Close"><X size={18}/></button><h2>Install CodePrepX</h2><p>In Safari, tap <b>Share</b>, then choose <b>Add to Home Screen</b>.</p></section></div>}

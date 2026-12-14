@@ -62,6 +62,7 @@ export default function AuthPage({ register = false, onUser }: Props) {
             <button className="auth-submit" disabled={busy}>{busy ? (register ? 'Creating account…' : 'Signing in…') : <>{register ? 'Create account' : 'Sign in'} <ArrowRight size={18}/></>}</button>
           </form>
           <p className="auth-switch">{register ? 'Already have an account?' : 'New to CodePrepX?'} <Link to={register ? '/login' : '/register'}>{register ? 'Sign in' : 'Create one'}</Link></p>
+          <p className="auth-security-link"><Link to="/security">Security &amp; operations</Link></p>
         </div>
       </section>
     </section>

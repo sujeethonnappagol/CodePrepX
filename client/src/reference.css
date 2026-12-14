@@ -342,3 +342,36 @@ body{min-width:360px;background:#0b1016}
 .app.light .topic-question-links a{color:#16783a}
 @media(max-width:950px){.admin-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.topic-question-manager{padding:16px}.admin-topic-grid{grid-template-columns:minmax(0,1fr)}.topic-question-manager>.admin-manager-head{align-items:stretch}.topic-question-manager .admin-manager-tools{align-items:stretch;flex-direction:row;flex-wrap:wrap}.topic-question-search{max-width:none;flex-basis:100%}.topic-question-form{padding:14px}.topic-question-row{align-items:flex-start;flex-direction:column;gap:11px}.topic-question-row .admin-sheet-actions{width:100%;justify-content:flex-end}}
+.security-page{min-height:100vh;padding:32px max(24px,calc((100vw - 1180px)/2)) 24px;background:radial-gradient(ellipse at 12% 0%,rgba(28,92,55,.2),transparent 42%),linear-gradient(135deg,#08100c,#0c1310 55%,#111710);color:#eaf1eb}
+.security-page-header{max-width:1180px;margin:0 auto 23px}
+.security-back{display:inline-flex;align-items:center;gap:8px;margin-bottom:27px;color:#a8b8ac;font-size:12px;text-decoration:none}
+.security-back:hover{color:#7ee39f}
+.security-title-row{display:flex;align-items:flex-start;gap:17px}
+.security-shield{display:grid;place-items:center;width:49px;height:49px;flex:0 0 49px;border:1px solid #286340;border-radius:13px;background:#10271a;color:#60dc8a}
+.security-title-row .eyebrow{color:#72d792}
+.security-title-row h1{margin:7px 0 6px;font-size:31px;line-height:1.15}
+.security-title-row p{margin:0;color:#9aa99e;font-size:13px;line-height:1.55}
+.security-disclaimer{display:flex;gap:12px;max-width:850px;margin:22px 0 0;padding:13px 15px;border:1px solid #594d2d;border-radius:9px;background:#211d12;color:#d4c7a6;font-size:11px;line-height:1.6}
+.security-disclaimer b{flex:0 0 auto;color:#f0d082}
+.security-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1180px;margin:0 auto}
+.security-answer{position:relative;min-width:0;padding:17px 18px 18px;border:1px solid #26342b;border-radius:10px;background:linear-gradient(145deg,rgba(20,34,25,.92),rgba(14,20,16,.96));box-shadow:0 8px 26px #0002}
+.security-answer-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.security-answer-icon{display:grid;place-items:center;width:37px;height:37px;border:1px solid #2c4935;border-radius:9px;background:#142319;color:#82d99c}
+.security-status{max-width:65%;padding:5px 8px;border:1px solid;border-radius:20px;font-size:9px;font-weight:700;text-align:center}
+.security-status.done{border-color:#28633d;background:#112619;color:#7ce29a}
+.security-status.review{border-color:#66572e;background:#282213;color:#efd080}
+.security-status.alert{border-color:#673d39;background:#2c1917;color:#efaaa2}
+.security-number{display:block;margin-top:14px;color:#6bce89;font-size:9px;font-weight:800;letter-spacing:1px}
+.security-answer h2{margin:6px 0 8px;color:#eaf1eb;font-size:15px;line-height:1.4}
+.security-answer p{margin:0;color:#a9b5ab;font-size:11px;line-height:1.65}
+.security-footer{max-width:1180px;margin:18px auto 0;color:#77867b;font-size:10px}
+.auth-security-link{margin:15px 0 0;text-align:center;font-size:11px}
+.auth-security-link a{color:#7ee39f;text-decoration:none}
+.auth-security-link a:hover{text-decoration:underline}
+.app.light .security-page{background:radial-gradient(ellipse at 12% 0%,#e0f3e5,transparent 42%),linear-gradient(135deg,#f3faf4,#f8fbf8 55%,#edf6ef);color:#1d3224}
+.app.light .security-back,.app.light .security-title-row p,.app.light .security-answer p,.app.light .security-footer{color:#63776a}
+.app.light .security-answer{border-color:#d6e5d9;background:linear-gradient(145deg,#fff,#f7fbf8);box-shadow:0 8px 26px #173a1b0b}
+.app.light .security-answer h2{color:#1e3525}
+.app.light .security-shield,.app.light .security-answer-icon{border-color:#c5e3ce;background:#eaf7ed;color:#16803c}
+.app.light .security-disclaimer{border-color:#ead9af;background:#fff9e9;color:#6d5b31}
+@media(max-width:700px){.security-page{padding:22px 16px}.security-back{margin-bottom:20px}.security-title-row{gap:12px}.security-title-row h1{font-size:25px}.security-shield{width:42px;height:42px;flex-basis:42px}.security-grid{grid-template-columns:minmax(0,1fr)}.security-disclaimer{flex-direction:column;gap:3px}}

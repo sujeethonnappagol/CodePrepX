@@ -10,6 +10,7 @@ export default function AdminQuestions() {
   const [patterns, setPatterns] = useState<Row[]>([]);
   const [questions, setQuestions] = useState<Row[]>([]);
   const [topicId, setTopicId] = useState('');
+  const [patternId, setPatternId] = useState('');
   const [search, setSearch] = useState('');
   const [form, setForm] = useState<Row>({ ...emptyQuestion });
   const [editing, setEditing] = useState<string | null>(null);
@@ -18,6 +19,7 @@ export default function AdminQuestions() {
   const [message, setMessage] = useState('');
 
   const selectedTopic = topics.find(topic => topic._id === topicId);
+  const selectedPattern = patterns.find(pattern => pattern._id === patternId);
   const matchingPatterns = patterns.filter(pattern => (pattern.topicId?._id || pattern.topicId) === topicId);
 
   useEffect(() => {
@@ -31,21 +33,31 @@ export default function AdminQuestions() {
 
   async function openTopic(topic: Row) {
     setTopicId(topic._id);
+    setPatternId('');
+    setQuestions([]);
+    setSearch('');
+    setFormOpen(false);
+    setEditing(null);
+    setMessage('');
+  }
+
+  async function openPattern(pattern: Row) {
+    setPatternId(pattern._id);
     setSearch('');
     setFormOpen(false);
     setEditing(null);
     setMessage('');
     try {
-      const response = await api.get('/admin/problems', { params: { topicId: topic._id, page: 1, limit: 100 } });
+      const response = await api.get('/admin/problems', { params: { topicId, patternId: pattern._id, page: 1, limit: 100 } });
       setQuestions(response.data.items || []);
     } catch (error: any) {
-      setMessage(error.response?.data?.message || 'Could not load questions for this topic.');
+      setMessage(error.response?.data?.message || 'Could not load questions for this subtopic.');
     }
   }
 
   async function loadQuestions(searchText = search) {
     if (!topicId) return;
-    const response = await api.get('/admin/problems', { params: { topicId, search: searchText, page: 1, limit: 100 } });
+    const response = await api.get('/admin/problems', { params: { topicId, patternId, search: searchText, page: 1, limit: 100 } });
     setQuestions(response.data.items || []);
   }
 
@@ -55,7 +67,7 @@ export default function AdminQuestions() {
 
   function startNewQuestion() {
     setEditing(null);
-    setForm({ ...emptyQuestion, topicId });
+    setForm({ ...emptyQuestion, topicId, patternId });
     setFormOpen(true);
     setMessage('');
   }
@@ -112,7 +124,7 @@ export default function AdminQuestions() {
       setEditing(null);
       setForm({ ...emptyQuestion, topicId });
       setMessage('Question saved.');
-      await Promise.all([loadQuestions(), api.get('/admin/topics').then(response => setTopics(response.data))]);
+      await Promise.all([loadQuestions(), api.get('/admin/topics').then(response => setTopics(response.data)), api.get('/admin/patterns').then(response => setPatterns(response.data))]);
     } catch (error: any) {
       setMessage(error.response?.data?.message || error.message || 'Could not save this question. Check the examples JSON and required fields.');
     } finally {
@@ -125,7 +137,7 @@ export default function AdminQuestions() {
     try {
       await api.delete(`/problems/${question._id}`);
       setMessage('Question deleted.');
-      await Promise.all([loadQuestions(), api.get('/admin/topics').then(response => setTopics(response.data))]);
+      await Promise.all([loadQuestions(), api.get('/admin/topics').then(response => setTopics(response.data)), api.get('/admin/patterns').then(response => setPatterns(response.data))]);
     } catch (error: any) {
       setMessage(error.response?.data?.message || 'Could not delete this question.');
     }
@@ -133,6 +145,16 @@ export default function AdminQuestions() {
 
   function backToTopics() {
     setTopicId('');
+    setPatternId('');
+    setQuestions([]);
+    setSearch('');
+    setFormOpen(false);
+    setEditing(null);
+    setMessage('');
+  }
+
+  function backToPatterns() {
+    setPatternId('');
     setQuestions([]);
     setSearch('');
     setFormOpen(false);
@@ -144,15 +166,16 @@ export default function AdminQuestions() {
     <div className="admin-manager-head">
       <div>
         <span className="eyebrow">QUESTION LIBRARY</span>
-        <h2>{selectedTopic?.title || 'Questions by topic'}</h2>
-        <p className="muted">{selectedTopic ? `${selectedTopic.questionCount || 0} questions in this topic` : 'Choose a topic to review, edit, or add its questions.'}</p>
+        <h2>{selectedPattern?.title || selectedTopic?.title || 'Questions by topic'}</h2>
+        <p className="muted">{selectedPattern ? `${selectedPattern.questionCount || 0} questions in this subtopic` : selectedTopic ? `${matchingPatterns.length} subtopics. Choose one to manage its questions.` : 'Choose a topic to browse its subtopics and questions.'}</p>
       </div>
       <div className="admin-manager-tools">
-        {selectedTopic ? <>
-          <label className="search-box topic-question-search"><Search size={16}/><input placeholder="Search this topic" value={search} onChange={event => { setSearch(event.target.value); loadQuestions(event.target.value).catch(error => setMessage(error.response?.data?.message || 'Could not search questions.')); }}/></label>
-          <button className="outline-button" type="button" onClick={backToTopics}><ArrowLeft size={15}/>All topics</button>
+        {selectedPattern ? <>
+          <label className="search-box topic-question-search"><Search size={16}/><input placeholder="Search this subtopic" value={search} onChange={event => { setSearch(event.target.value); loadQuestions(event.target.value).catch(error => setMessage(error.response?.data?.message || 'Could not search questions.')); }}/></label>
+          <button className="outline-button" type="button" onClick={backToPatterns}><ArrowLeft size={15}/>{selectedTopic?.title}</button>
+          <button className="outline-button" type="button" onClick={backToTopics}>All topics</button>
           <button className="primary-button" type="button" onClick={startNewQuestion}><Plus size={16}/>Add Question</button>
-        </> : <label className="search-box"><Search size={16}/><input placeholder="Find a topic" value={search} onChange={event => setSearch(event.target.value)}/></label>}
+        </> : selectedTopic ? <button className="outline-button" type="button" onClick={backToTopics}><ArrowLeft size={15}/>All topics</button> : <label className="search-box"><Search size={16}/><input placeholder="Find a topic" value={search} onChange={event => setSearch(event.target.value)}/></label>}
       </div>
     </div>
     {message && <p className={/Could not|failed/i.test(message) ? 'form-error' : 'success-message'} role="status">{message}</p>}
@@ -163,13 +186,20 @@ export default function AdminQuestions() {
         <span className="admin-topic-card-arrow"><ArrowRight size={17}/></span>
       </button>)}
       {topics.length === 0 && <p className="muted">No topics are available yet. Create a topic before adding questions.</p>}
+    </div> : !selectedPattern ? <div className="admin-topic-grid admin-subtopic-grid">
+      {matchingPatterns.filter(pattern => pattern.title.toLowerCase().includes(search.toLowerCase())).map(pattern => <button type="button" className="admin-topic-card" key={pattern._id} onClick={() => openPattern(pattern)}>
+        <span className="admin-topic-card-icon"><BookOpen size={19}/></span>
+        <span className="admin-topic-card-copy"><b>{pattern.title}</b><small>{pattern.questionCount || 0} questions</small></span>
+        <span className="admin-topic-card-arrow"><ArrowRight size={17}/></span>
+      </button>)}
+      {matchingPatterns.length === 0 && <p className="muted">This topic has no subtopics yet. Add a pattern to this topic before creating questions.</p>}
     </div> : <>
       {formOpen && <form className="admin-form topic-question-form" onSubmit={save}>
-        <div className="form-wide topic-form-heading"><span className="eyebrow">{editing ? 'EDIT QUESTION' : 'NEW QUESTION'}</span><h3>{editing ? 'Update question details' : `Add a question to ${selectedTopic.title}`}</h3></div>
+        <div className="form-wide topic-form-heading"><span className="eyebrow">{editing ? 'EDIT QUESTION' : 'NEW QUESTION'}</span><h3>{editing ? 'Update question details' : `Add a question to ${selectedPattern.title}`}</h3></div>
         <label>Question title<input required maxLength={180} value={form.title} onChange={event => change('title', event.target.value)}/></label>
         <label>Slug<input required maxLength={180} pattern="[a-z0-9]+(?:-[a-z0-9]+)*" title="Use lowercase letters, numbers, and hyphens." value={form.slug} onChange={event => change('slug', event.target.value)}/></label>
         <label>Difficulty<select value={form.difficulty} onChange={event => change('difficulty', event.target.value)}><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
-        <label>Pattern<select required value={form.patternId} onChange={event => change('patternId', event.target.value)}><option value="">Choose pattern</option>{matchingPatterns.map(pattern => <option key={pattern._id} value={pattern._id}>{pattern.title}</option>)}</select></label>
+        <label>Subtopic<select required value={form.patternId} onChange={event => change('patternId', event.target.value)}><option value="">Choose subtopic</option>{matchingPatterns.map(pattern => <option key={pattern._id} value={pattern._id}>{pattern.title}</option>)}</select></label>
         <label className="form-wide">Question description<textarea required rows={5} value={form.problemStatement} onChange={event => change('problemStatement', event.target.value)}/></label>
         <label>Constraints, one per line<textarea rows={3} value={form.constraintsText} onChange={event => change('constraintsText', event.target.value)}/></label>
         <label>Hints, one per line<textarea rows={3} value={form.hintsText} onChange={event => change('hintsText', event.target.value)}/></label>
@@ -197,7 +227,7 @@ export default function AdminQuestions() {
           </div>
           <div className="admin-sheet-actions"><button className="outline-button" type="button" onClick={() => editQuestion(question)}><Pencil size={14}/>Edit</button><button className="outline-button danger" type="button" onClick={() => removeQuestion(question)}><Trash2 size={14}/>Delete</button></div>
         </article>)}
-        {questions.length === 0 && !formOpen && <div className="admin-sheet-empty"><BookOpen size={26}/><b>No questions in {selectedTopic.title} yet</b><span>Add the first question to this topic.</span><button className="primary-button" type="button" onClick={startNewQuestion}><Plus size={16}/>Add Question</button></div>}
+        {questions.length === 0 && !formOpen && <div className="admin-sheet-empty"><BookOpen size={26}/><b>No questions in {selectedPattern.title} yet</b><span>Add the first question to this subtopic.</span><button className="primary-button" type="button" onClick={startNewQuestion}><Plus size={16}/>Add Question</button></div>}
       </div>
     </>}
   </section>;

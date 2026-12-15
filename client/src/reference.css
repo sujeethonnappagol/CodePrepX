@@ -365,9 +365,6 @@ body{min-width:360px;background:#0b1016}
 .security-answer h2{margin:6px 0 8px;color:#eaf1eb;font-size:15px;line-height:1.4}
 .security-answer p{margin:0;color:#a9b5ab;font-size:11px;line-height:1.65}
 .security-footer{max-width:1180px;margin:18px auto 0;color:#77867b;font-size:10px}
-.auth-security-link{margin:15px 0 0;text-align:center;font-size:11px}
-.auth-security-link a{color:#7ee39f;text-decoration:none}
-.auth-security-link a:hover{text-decoration:underline}
 .app.light .security-page{background:radial-gradient(ellipse at 12% 0%,#e0f3e5,transparent 42%),linear-gradient(135deg,#f3faf4,#f8fbf8 55%,#edf6ef);color:#1d3224}
 .app.light .security-back,.app.light .security-title-row p,.app.light .security-answer p,.app.light .security-footer{color:#63776a}
 .app.light .security-answer{border-color:#d6e5d9;background:linear-gradient(145deg,#fff,#f7fbf8);box-shadow:0 8px 26px #173a1b0b}

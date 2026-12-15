@@ -408,3 +408,4 @@ body{min-width:360px;background:#0b1016}
 .app.light .admin-topic-draft.published{border-color:#b9dfc5;background:#effaf2;color:#176d35}
 @media(max-width:850px){.admin-content-nav .side-label{display:none}.admin-content-nav{padding:6px 0;margin:3px 0 8px}}
 @media(max-width:700px){.admin-topic-actions{margin-left:0}.topic-question-pagination{align-items:flex-start;flex-direction:column}.topic-question-table-wrap{overflow:auto}.admin-content-breadcrumbs{font-size:9px}}
+.app .sidebar .side-link{position:relative}.unread-message-badge{position:absolute;top:2px;right:2px;display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border:2px solid #0b1110;border-radius:20px;background:#ed5261;color:#fff;font-size:9px;font-weight:800;line-height:1}.app.light .unread-message-badge{border-color:#fff}

@@ -234,14 +234,52 @@ export default function AdminQuestions({ management = 'topics' }: { management?:
     }
   }
 
-  async function togglePublished(question: Row) {
+  async function setTopicPublished(topic: Row, nextPublished: boolean) {
+    setBusy(true);
     try {
-      await api.put(`/problems/${question._id}`, { isPublished: question.isPublished === false });
+      const response = await api.put(`/topics/${topic._id}`, { isPublished: nextPublished });
+      setTopics(current => current.map(item => item._id === topic._id ? { ...item, isPublished: response.data.isPublished } : item));
+      setMessage(nextPublished ? `Topic "${topic.title}" published.` : `Topic "${topic.title}" unpublished. Its questions are hidden from students.`);
+    } catch (error: any) {
+      setMessage(error.response?.data?.message || 'Could not update topic publish status.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function setPatternPublished(pattern: Row, nextPublished: boolean) {
+    setBusy(true);
+    try {
+      const response = await api.put(`/patterns/${pattern._id}`, { isPublished: nextPublished });
+      setPatterns(current => current.map(item => item._id === pattern._id ? { ...item, isPublished: response.data.isPublished } : item));
+      setMessage(nextPublished ? `Subtopic "${pattern.title}" published.` : `Subtopic "${pattern.title}" unpublished. Its questions are hidden from students.`);
+    } catch (error: any) {
+      setMessage(error.response?.data?.message || 'Could not update subtopic publish status.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function setQuestionPublished(question: Row, nextPublished: boolean) {
+    setBusy(true);
+    try {
+      await api.put(`/problems/${question._id}`, { isPublished: nextPublished });
       await refreshSelectedTopic();
-      setMessage(question.isPublished === false ? 'Question published.' : 'Question unpublished.');
+      setMessage(nextPublished ? 'Question published.' : 'Question unpublished. It will not appear to students.');
     } catch (error: any) {
       setMessage(error.response?.data?.message || 'Could not update publish status.');
+    } finally {
+      setBusy(false);
     }
+  }
+
+  function renderPublishButtons(isPublished: boolean, onChange: (next: boolean) => void) {
+    return (
+      <span className="publish-button-group" role="group" aria-label="Publication actions">
+        <button className={'outline-button publish-action ' + (isPublished ? 'is-active' : '')} type="button" disabled={busy || isPublished} onClick={() => onChange(true)}>Publish</button>
+        <button className={'outline-button unpublish-action ' + (!isPublished ? 'is-active' : '')} type="button" disabled={busy || !isPublished} onClick={() => onChange(false)}>Unpublish</button>
+      </span>
+    );
   }
 
   function startNewQuestion(pattern?: Row) {
@@ -395,13 +433,13 @@ export default function AdminQuestions({ management = 'topics' }: { management?:
     {!selectedTopic ? <div className="admin-topic-grid">
       {topics.filter(topic => topic.title.toLowerCase().includes(search.toLowerCase())).map(topic => <article className="admin-topic-entry" key={topic._id}>
         <button type="button" className="admin-topic-card" onClick={() => openTopic(topic)}><span className="admin-topic-card-icon"><BookOpen size={19}/></span><span className="admin-topic-card-copy"><b>{topic.title}</b><small>{topic.description || 'No description added.'}</small><small>{topic.subtopicCount || 0} subtopics · {topic.questionCount || 0} questions · {topic.publishedQuestionCount || 0} published</small></span><span className="admin-topic-card-arrow"><ArrowRight size={17}/></span></button>
-        <div className="admin-topic-actions"><span className={'admin-topic-draft '+(topic.isPublished===false?'':'published')}>{topic.isPublished===false?'Draft':'Published'}</span><button className="outline-button" type="button" onClick={()=>startTopicEditor(topic)}><Pencil size={14}/>Edit</button><button className="outline-button danger" type="button" onClick={()=>deleteTopic(topic)}><Trash2 size={14}/>Delete</button><button className="outline-button" type="button" onClick={()=>openTopicForSubtopic(topic)}><Plus size={14}/>Add Subtopic</button><button className="outline-button" type="button" onClick={()=>openTopic(topic)}>View Subtopics</button></div>
+        <div className="admin-topic-actions"><span className={'admin-topic-draft '+(topic.isPublished===false?'':'published')}>{topic.isPublished===false?'Draft':'Published'}</span>{renderPublishButtons(topic.isPublished!==false,next=>setTopicPublished(topic,next))}<button className="outline-button" type="button" onClick={()=>startTopicEditor(topic)}><Pencil size={14}/>Edit</button><button className="outline-button danger" type="button" onClick={()=>deleteTopic(topic)}><Trash2 size={14}/>Delete</button><button className="outline-button" type="button" onClick={()=>openTopicForSubtopic(topic)}><Plus size={14}/>Add Subtopic</button><button className="outline-button" type="button" onClick={()=>openTopic(topic)}>View Subtopics</button></div>
       </article>)}
       {topics.length === 0 && <p className="muted">No topics are available yet. Create a topic before adding questions.</p>}
     </div> : !selectedPattern ? <div className="admin-topic-grid admin-subtopic-grid">
       {matchingPatterns.filter(pattern => pattern.title.toLowerCase().includes(search.toLowerCase())).map(pattern => <article className="admin-topic-entry" key={pattern._id}>
         <button type="button" className="admin-topic-card" onClick={() => openPattern(pattern)}><span className="admin-topic-card-icon"><BookOpen size={19}/></span><span className="admin-topic-card-copy"><b>{pattern.title}</b><small>{pattern.description || 'No description added.'}</small><small>{pattern.questionCount || 0} questions · {pattern.publishedQuestionCount || 0} published</small><small>Easy {pattern.difficultyDistribution?.Easy||0} · Medium {pattern.difficultyDistribution?.Medium||0} · Hard {pattern.difficultyDistribution?.Hard||0}</small></span><span className="admin-topic-card-arrow"><ArrowRight size={17}/></span></button>
-        <div className="admin-topic-actions"><span className={'admin-topic-draft '+(pattern.isPublished===false?'':'published')}>{pattern.isPublished===false?'Draft':'Published'}</span><button className="outline-button" type="button" onClick={()=>startPatternEditor(pattern)}><Pencil size={14}/>Edit</button><button className="outline-button danger" type="button" onClick={()=>deletePattern(pattern)}><Trash2 size={14}/>Delete</button><button className="outline-button" type="button" onClick={()=>startNewQuestion(pattern)}><Plus size={14}/>Add Question</button><button className="outline-button" type="button" onClick={()=>openPattern(pattern)}>View Questions</button></div>
+        <div className="admin-topic-actions"><span className={'admin-topic-draft '+(pattern.isPublished===false?'':'published')}>{pattern.isPublished===false?'Draft':'Published'}</span>{renderPublishButtons(pattern.isPublished!==false,next=>setPatternPublished(pattern,next))}<button className="outline-button" type="button" onClick={()=>startPatternEditor(pattern)}><Pencil size={14}/>Edit</button><button className="outline-button danger" type="button" onClick={()=>deletePattern(pattern)}><Trash2 size={14}/>Delete</button><button className="outline-button" type="button" onClick={()=>startNewQuestion(pattern)}><Plus size={14}/>Add Question</button><button className="outline-button" type="button" onClick={()=>openPattern(pattern)}>View Questions</button></div>
       </article>)}
       {matchingPatterns.length === 0 && <p className="muted">This topic has no subtopics yet. Add a pattern to this topic before creating questions.</p>}
     </div> : <>
@@ -438,7 +476,7 @@ export default function AdminQuestions({ management = 'topics' }: { management?:
       </form>}
       {loadingQuestions&&<p className="muted" role="status">Loading questions for {selectedPattern.title}...</p>}
       {!loadingQuestions&&<div className="admin-table-wrap topic-question-table-wrap"><table className="admin-table topic-question-table"><thead><tr><th>Question title</th><th>Difficulty</th><th>Platform</th><th>Status</th><th>Last updated</th><th>Actions</th></tr></thead><tbody>
-        {visibleQuestions.map(question=><tr key={question._id}><td><b>{question.title}</b><small className="topic-question-slug">{question.slug}</small></td><td><span className={'difficulty '+String(question.difficulty||'medium').toLowerCase()}>{question.difficulty}</span></td><td>{question.platform||'Other'}</td><td><span className={'admin-topic-draft '+(question.isPublished===false?'':'published')}>{question.isPublished===false?'Draft':'Published'}</span></td><td>{question.updatedAt?new Date(question.updatedAt).toLocaleDateString():'—'}</td><td><div className="admin-question-table-actions"><button className="outline-button" type="button" aria-label={'View '+question.title} onClick={()=>setViewQuestion(question)}><Eye size={14}/>View</button><button className="outline-button" type="button" aria-label={'Edit '+question.title} onClick={()=>editQuestion(question)}><Pencil size={14}/>Edit</button><button className="outline-button" type="button" onClick={()=>togglePublished(question)}>{question.isPublished===false?'Publish':'Unpublish'}</button><button className="outline-button danger" type="button" aria-label={'Delete '+question.title} onClick={()=>removeQuestion(question)}><Trash2 size={14}/>Delete</button></div></td></tr>)}
+        {visibleQuestions.map(question=><tr key={question._id}><td><b>{question.title}</b><small className="topic-question-slug">{question.slug}</small></td><td><span className={'difficulty '+String(question.difficulty||'medium').toLowerCase()}>{question.difficulty}</span></td><td>{question.platform||'Other'}</td><td><span className={'admin-topic-draft '+(question.isPublished===false?'':'published')}>{question.isPublished===false?'Draft':'Published'}</span></td><td>{question.updatedAt?new Date(question.updatedAt).toLocaleDateString():'—'}</td><td><div className="admin-question-table-actions"><button className="outline-button" type="button" aria-label={'View '+question.title} onClick={()=>setViewQuestion(question)}><Eye size={14}/>View</button><button className="outline-button" type="button" aria-label={'Edit '+question.title} onClick={()=>editQuestion(question)}><Pencil size={14}/>Edit</button>{renderPublishButtons(question.isPublished!==false,next=>setQuestionPublished(question,next))}<button className="outline-button danger" type="button" aria-label={'Delete '+question.title} onClick={()=>removeQuestion(question)}><Trash2 size={14}/>Delete</button></div></td></tr>)}
         {visibleQuestions.length===0&&<tr><td colSpan={6}><div className="admin-sheet-empty"><BookOpen size={26}/><b>No matching questions in {selectedPattern.title}</b><span>{questions.length?'Try another difficulty filter or search.':'Add the first question to this subtopic.'}</span><button className="primary-button" type="button" onClick={startNewQuestion}><Plus size={16}/>Add New Question</button></div></td></tr>}
       </tbody></table><div className="topic-question-pagination"><span>{filteredQuestions.length} questions · Page {page} of {pageCount}</span><div><button className="outline-button" disabled={page<=1} onClick={()=>setPage(value=>Math.max(1,value-1))}>Previous</button><button className="outline-button" disabled={page>=pageCount} onClick={()=>setPage(value=>Math.min(pageCount,value+1))}>Next</button></div></div></div>}
       {viewQuestion&&<div className="pwa-modal-backdrop" onClick={()=>setViewQuestion(null)}><section className="pwa-modal admin-question-preview" onClick={event=>event.stopPropagation()}><button className="pwa-close" onClick={()=>setViewQuestion(null)} aria-label="Close">×</button><span className="eyebrow">QUESTION PREVIEW</span><h2>{viewQuestion.title}</h2><p>{viewQuestion.problemStatement}</p><small>{selectedTopic?.title} · {selectedPattern.title} · {viewQuestion.difficulty} · {viewQuestion.isPublished===false?'Draft':'Published'}</small><div className="topic-question-links">{viewQuestion.externalUrl&&<a href={viewQuestion.externalUrl} target="_blank" rel="noreferrer">{viewQuestion.platform||'Open problem'}</a>}{[['LeetCode',viewQuestion.externalLinks?.leetcode],['GitHub',viewQuestion.externalLinks?.github],['YouTube',viewQuestion.externalLinks?.youtube]].filter(([,url])=>url).map(([label,url])=><a href={url as string} target="_blank" rel="noreferrer" key={label as string}>{label}</a>)}</div></section></div>}

@@ -80,7 +80,7 @@ body{min-width:360px;background:#0b1016}
 .app .topbar{display:none}
 .app .sheet-hero .eyebrow,.app .eyebrow{color:#20c96b}
 .app .sheet-hero h1 span{color:#20c96b}
-.app .sheet-selector{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
+.app .sheet-selector{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}
 .app .sheet-tab.selected{border-color:#08783b;background:rgba(14,130,62,.22);color:#20c96b}
 .app .sheet-tab.selected .selector-number{background:#20c96b;color:#05130a}
 .app .sheet-view-link:hover,.app .side-link.active,.app .side-link:hover{border-color:#08783b;color:#20c96b;background:rgba(14,130,62,.18)}
@@ -94,7 +94,7 @@ body{min-width:360px;background:#0b1016}
 .app .primary-button{background:#20c96b;border-color:#20c96b;color:#07120b}
 .app .summary-track i,.app .topic-status em{background:#20c96b}
 .app .sheet-topics,.app .sheet-summary,.app .progress-card{border-color:#2a302d}
-@media(max-width:850px){.app .sheet-selector{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.app .sheet-selector{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.app .sheet-selector{grid-template-columns:1fr}.app .sheet-layout{padding-top:12px}}
 
 /* Expanded topic and pattern presentation. */
@@ -409,3 +409,32 @@ body{min-width:360px;background:#0b1016}
 @media(max-width:850px){.admin-content-nav .side-label{display:none}.admin-content-nav{padding:6px 0;margin:3px 0 8px}}
 @media(max-width:700px){.admin-topic-actions{margin-left:0}.topic-question-pagination{align-items:flex-start;flex-direction:column}.topic-question-table-wrap{overflow:auto}.admin-content-breadcrumbs{font-size:9px}}
 .app .sidebar .side-link{position:relative}.unread-message-badge{position:absolute;top:2px;right:2px;display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border:2px solid #0b1110;border-radius:20px;background:#ed5261;color:#fff;font-size:9px;font-weight:800;line-height:1}.app.light .unread-message-badge{border-color:#fff}
+
+/* Floating rounded boundaries for the student rail and workspace panel. */
+.app{background:#070a08}
+.app.light{background:#e7f2eb}
+.app .sidebar{inset:10px auto 10px 10px;width:74px;min-height:0;padding:18px 10px 14px;border:1px solid #242b27;border-radius:22px;background:#0d100f;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.app .main{margin:10px 10px 10px 94px;min-height:calc(100vh - 20px);border:1px solid #242b27;border-radius:22px;background:#0a0d0b;overflow-x:clip}
+.app .sidebar .side-link{border:1px solid transparent;transition:background .16s ease,color .16s ease,border-color .16s ease}
+.app .sidebar .side-link.active{color:#20c96b;border-color:#166238;background:rgba(14,130,62,.22);box-shadow:0 5px 14px rgba(0,0,0,.18)}
+.app .sidebar .side-link.active::before{content:"";position:absolute;left:-14px;top:50%;transform:translateY(-50%);width:4px;height:22px;border-radius:999px;background:#20c96b;box-shadow:0 0 10px rgba(32,201,107,.35)}
+.app .sidebar .side-link:hover:not(.active){color:#b7c8bd;border-color:#26362b;background:#131b16;box-shadow:none}
+.app.light .sidebar{background:#fff;border-color:#cde0d3;box-shadow:0 12px 30px rgba(20,60,35,.08)}
+.app.light .main{background:#f6fbf8;border-color:#cde0d3}
+.app.light .sidebar .side-link.active{color:#16a957;border-color:#9ed9b6;background:#e3f6ea;box-shadow:none}
+.app.light .sidebar .side-link.active::before{background:#16a957;box-shadow:none}
+.app.light .sidebar .side-link:hover:not(.active){color:#1b2920;border-color:#d3e5d8;background:#eef7f1}
+@media(max-width:600px){.app .sidebar{inset:8px auto 8px 8px;width:60px;padding:14px 6px 12px;border-radius:18px}.app .main{margin:8px 8px 8px 76px;min-height:calc(100vh - 16px);border-radius:18px}.app .sidebar .side-link.active::before{left:-9px;height:20px}}
+
+/* Explicit Publish / Unpublish admin button controls */
+.publish-button-group{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.admin-record button.publish-action,.admin-record button.unpublish-action{width:auto;height:32px;padding:0 10px;font-size:10px;font-weight:650}
+.publish-action,.unpublish-action{padding:6px 10px;font-size:10px;font-weight:650;transition:background .15s ease,border-color .15s ease,color .15s ease,opacity .15s ease}
+.publish-action:not(:disabled){border-color:#28633d;background:#112619;color:#7ce29a}
+.publish-action:not(:disabled):hover{border-color:#359156;background:#153622;color:#a5f3be}
+.publish-action.is-active{border-color:#28633d;background:#112619;color:#7ce29a;opacity:.72;cursor:default}
+.unpublish-action:not(:disabled){border-color:#5f4d24;background:#241e10;color:#edca76}
+.unpublish-action:not(:disabled):hover{border-color:#8a6d2c;background:#312712;color:#f7dea0}
+.unpublish-action.is-active{border-color:#534525;background:#262013;color:#edca76;opacity:.72;cursor:default}
+.admin-shell.light .publish-action:not(:disabled),.admin-shell.light .publish-action.is-active{border-color:#9cd6af;background:#eaf7ed;color:#176d35}
+.admin-shell.light .unpublish-action:not(:disabled),.admin-shell.light .unpublish-action.is-active{border-color:#e5cd92;background:#fff7e2;color:#8a610c}

@@ -395,7 +395,10 @@ export default function AdminQuestions({ management = 'topics' }: { management?:
     setMessage('');
   }
 
-  const filteredQuestions = questions.filter(question => difficultyFilter === 'All' || question.difficulty === difficultyFilter);
+  const difficultyOrder: Record<string, number> = { Easy: 0, Medium: 1, Hard: 2 };
+  const filteredQuestions = questions
+    .filter(question => difficultyFilter === 'All' || question.difficulty === difficultyFilter)
+    .sort((a, b) => (difficultyOrder[a.difficulty] ?? 3) - (difficultyOrder[b.difficulty] ?? 3) || String(a.title || '').localeCompare(String(b.title || '')));
   const pageCount = Math.max(1, Math.ceil(filteredQuestions.length / pageSize));
   const visibleQuestions = filteredQuestions.slice((page - 1) * pageSize, page * pageSize);
 

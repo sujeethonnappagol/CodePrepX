@@ -438,3 +438,135 @@ body{min-width:360px;background:#0b1016}
 .unpublish-action.is-active{border-color:#534525;background:#262013;color:#edca76;opacity:.72;cursor:default}
 .admin-shell.light .publish-action:not(:disabled),.admin-shell.light .publish-action.is-active{border-color:#9cd6af;background:#eaf7ed;color:#176d35}
 .admin-shell.light .unpublish-action:not(:disabled),.admin-shell.light .unpublish-action.is-active{border-color:#e5cd92;background:#fff7e2;color:#8a610c}
+
+/* Progress card greeting, score pill, calendar, scrollbar, and floating feedback */
+.app .sheet-progress{top:20px;padding-top:35px;max-height:calc(100vh - 28px);overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#1b683b transparent}
+.app .sheet-progress::-webkit-scrollbar{width:5px}
+.app .sheet-progress::-webkit-scrollbar-track{background:transparent}
+.app .sheet-progress::-webkit-scrollbar-thumb{background:#1b683b;border-radius:999px}
+.app .sheet-progress::-webkit-scrollbar-thumb:hover{background:#20c96b}
+.app .progress-greeting{align-items:flex-start}
+.app .progress-greeting b{font-size:17px;line-height:1.25;letter-spacing:-.35px;color:#f3f7f4}
+.app .progress-greeting small{font-size:11px;line-height:1.5}
+.app.light .progress-greeting b{color:#182a1e}
+.progress-score-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid rgba(32,201,107,.24);border-radius:999px;background:rgba(32,201,107,.1);color:#5ee896;white-space:nowrap}
+.progress-score-pill b{font-size:12px;color:#eaf9ef;font-variant-numeric:tabular-nums}
+.progress-score-pill small{font-size:10px;color:#8fd9aa}
+.app.light .progress-score-pill{border-color:#a8dfc0;background:#e5f7ec;color:#157c41}
+.app.light .progress-score-pill b{color:#114a29}
+.app.light .progress-score-pill small{color:#2c774c}
+.calendar-month-pill{padding:3px 6px;border:1px solid #26332b;border-radius:999px;background:#101713}
+.app.light .calendar-month-pill{border-color:#cfe0d5;background:#f4faf6}
+.app .day-cell.missed{border-color:#232b26;background:#121714}
+.app.light .day-cell.missed{border-color:#dce8e0;background:#f2f7f4}
+.missed-emoji{font-size:13px;line-height:1}
+@media(max-width:850px){.app .sheet-progress{max-height:none;overflow:visible;padding-right:0}}
+
+.floating-feedback{position:fixed;right:24px;bottom:24px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.floating-feedback-btn{width:54px;height:54px;display:grid;place-items:center;border:0;border-radius:50%;background:#20c96b;color:#05130a;cursor:pointer;box-shadow:0 12px 28px rgba(32,201,107,.32);transition:transform .16s ease,background .16s ease}
+.floating-feedback-btn:hover{transform:translateY(-2px);background:#34db7d}
+.floating-feedback-card{width:min(340px,calc(100vw - 32px));padding:18px;border:1px solid #28362d;border-radius:18px;background:#0f1411;color:#edf5ef;box-shadow:0 20px 48px rgba(0,0,0,.48)}
+.floating-feedback-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.floating-feedback-head>div{display:grid;gap:4px}
+.floating-feedback-head b{font-size:15px}
+.floating-feedback-close{display:grid;place-items:center;width:30px;height:30px;border:1px solid #2a362e;border-radius:9px;background:#141b17;color:#a5b4aa;cursor:pointer}
+.floating-feedback-form,.floating-feedback-body{display:grid;gap:10px}
+.floating-feedback-form select,.floating-feedback-form input,.floating-feedback-form textarea{width:100%;padding:10px 11px;border:1px solid #28362d;border-radius:10px;background:#0b100d;color:#edf5ef;font:inherit;font-size:12px}
+.floating-feedback-form textarea{resize:vertical;min-height:84px}
+.floating-feedback-actions,.floating-feedback-links{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
+.app.light .floating-feedback-card{border-color:#cfe0d5;background:#fff;color:#182a1e;box-shadow:0 18px 42px rgba(20,60,35,.16)}
+.app.light .floating-feedback-close{border-color:#d3e5d8;background:#f4faf6;color:#52685a}
+.app.light .floating-feedback-form select,.app.light .floating-feedback-form input,.app.light .floating-feedback-form textarea{border-color:#d3e5d8;background:#f8fcf9;color:#182a1e}
+@media(max-width:600px){.floating-feedback{right:16px;bottom:16px}.floating-feedback-btn{width:48px;height:48px}}
+
+/* SQL Queries in Depth interactive field guide */
+.sql-guide{padding:30px 0 40px;display:grid;gap:28px}
+.sql-hero{padding:28px;border:1px solid #223029;border-radius:22px;background:radial-gradient(ellipse at 12% 0%,rgba(32,201,107,.12),transparent 46%),radial-gradient(ellipse at 90% 100%,rgba(80,184,244,.08),transparent 45%),#0c110e}
+.sql-hero-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #1d4930;border-radius:999px;background:#0f2418;color:#73e6a1;font-size:10px;font-weight:750;letter-spacing:1.4px}
+.sql-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.9fr);gap:24px;align-items:center;margin-top:16px}
+.sql-hero h1{margin:0 0 8px;font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-2px}
+.sql-hero h1 span,.sql-section-head h2 span,.sql-module-card h3 span{background:linear-gradient(95deg,#20c96b,#7ae3b5 55%,#f2cb66);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sql-hero-kicker{margin:0 0 12px;color:#e8ba62;font-size:11px;font-weight:750;letter-spacing:1.8px}
+.sql-hero-sub{margin:0 0 18px;max-width:580px;color:#a0afa6;font-size:13px;line-height:1.7}
+.sql-stat-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.sql-stat-pills span{padding:7px 11px;border:1px solid #25342c;border-radius:10px;background:#101713;color:#99a9a0;font-size:11px}
+.sql-stat-pills b{color:#67e39b}
+.sql-hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.sql-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.sql-tabs{display:flex;flex-wrap:wrap;gap:7px}
+.sql-tab{padding:8px 13px;border:1px solid #25312a;border-radius:999px;background:#0e1310;color:#9aa89f;font-size:11px;font-weight:650;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.sql-tab:hover{border-color:#2f5940;color:#ddf4e5}
+.sql-tab.active{border-color:#20c96b;background:rgba(32,201,107,.16);color:#6be79e}
+.sql-search{min-width:240px}
+.sql-section{display:grid;gap:16px}
+.sql-section-head h2{margin:6px 0 4px;font-size:26px;letter-spacing:-.7px}
+.sql-section-head p{margin:0}
+.sql-code-wrap{display:grid;gap:7px;min-width:0}
+.sql-code-caption{color:#86d8a6;font-size:10px;font-weight:750;letter-spacing:1.2px}
+.sql-code-window{border:1px solid #25312a;border-radius:14px;background:#0a0e0c;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.sql-code-head{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #1d2721;background:#0f1512;color:#8fa096;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.sql-code-head>span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sql-traffic{display:flex;gap:5px}
+.sql-traffic i{width:9px;height:9px;border-radius:50%;display:block;background:#ff5f57}
+.sql-traffic i:nth-child(2){background:#febc2e}
+.sql-traffic i:nth-child(3){background:#28c840}
+.sql-copy-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #293830;border-radius:7px;background:#131b16;color:#b2c4b8;font:inherit;font-size:10px;cursor:pointer}
+.sql-copy-btn:hover{border-color:#20c96b;color:#72e7a2}
+.sql-code-window pre{margin:0;padding:14px 16px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.65;color:#dbe9e0}
+.sql-callout{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border:1px solid #264835;border-radius:12px;background:#0f2017;color:#c7ddd0;font-size:12px;line-height:1.6}
+.sql-callout b{flex:0 0 auto;padding:2px 7px;border-radius:6px;background:#173d27;color:#68e49c;font-size:10px;letter-spacing:.7px}
+.sql-callout.warn{border-color:#5b3838;background:#1f1314;color:#e6c7c7}
+.sql-callout.warn b{background:#472223;color:#f59898}
+.sql-callout.rule{border-color:#534522;background:#1d190f;color:#e3d6b4}
+.sql-callout.rule b{background:#3d3216;color:#f2cb66}
+.sql-roadmap-grid,.sql-decision-grid,.sql-windows-grid.two,.sql-patterns-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sql-table-card{padding:16px;border:1px solid #25312a;border-radius:14px;background:#0d120f;overflow-x:auto}
+.sql-table-card h3{margin:0 0 12px;color:#82d9a5;font-size:10px;letter-spacing:1.2px}
+.sql-table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+.sql-table th,.sql-table td{padding:10px 10px;border-bottom:1px solid #1e2822;vertical-align:top}
+.sql-table th{color:#8fa096;font-size:11px;font-weight:650}
+.sql-table tr:last-child td{border-bottom:0}
+.sql-tier-name{display:block;color:#68e49c}
+.sql-table td small{color:#84948a;font-size:10px}
+.sql-module-list{display:grid;gap:16px}
+.sql-module-card{display:grid;gap:14px;padding:22px;border:1px solid #243029;border-radius:18px;background:#0d120f}
+.sql-module-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sql-tier-pill{padding:5px 10px;border:1px solid #1e4b31;border-radius:999px;background:#102519;color:#6be69e;font-size:10px;font-weight:750;letter-spacing:1px}
+.sql-sheet-num{color:#77887d;font-size:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1px}
+.sql-module-card>h3{margin:0;font-size:23px;letter-spacing:-.5px}
+.sql-module-summary{margin:0;color:#9fad9f;font-size:13px;line-height:1.6}
+.sql-chips-block{display:grid;gap:8px}
+.sql-chips-block>small{color:#84d6a3;font-size:10px;font-weight:750;letter-spacing:1.1px}
+.sql-chips{display:flex;flex-wrap:wrap;gap:7px}
+.sql-chips code{padding:6px 10px;border:1px solid #27352d;border-radius:9px;background:#111814;color:#8de3f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px}
+.sql-questions{display:grid;gap:7px;padding-top:4px}
+.sql-questions-label{display:inline-flex;align-items:center;gap:6px;margin-bottom:2px;color:#e5a9dd;font-size:10px;font-weight:750;letter-spacing:1.1px}
+.sql-q-row{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:1px solid #222d26;border-radius:11px;background:#0a0e0c;color:#dce6df;text-align:left;font-size:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.sql-q-row:hover{border-color:#355f47;background:#101813}
+.sql-q-row.done{border-color:#20663d;background:#0f2017;color:#9db3a4}
+.sql-q-row.done>span:last-child{text-decoration:line-through}
+.sql-q-badge{min-width:28px;height:24px;display:grid;place-items:center;border-radius:7px;background:#261a2e;color:#df92e8;font-size:10px;font-weight:800;flex-shrink:0}
+.sql-q-row.done .sql-q-badge{background:#20c96b;color:#05130a}
+.sql-pattern-card{display:grid;gap:6px;padding:14px;border:1px solid #243029;border-radius:16px;background:#0d120f}
+.sql-pattern-card>small{color:#788a7f;font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase}
+.sql-checklist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sql-check-item{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid #243029;border-radius:12px;background:#0d120f;color:#e2ece5;text-align:left;font-size:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.sql-check-item:hover{border-color:#326247}
+.sql-check-item.done{border-color:#206b40;background:#102418}
+.sql-check-box{width:20px;height:20px;display:grid;place-items:center;border:1px solid #2e6d47;border-radius:6px;background:#0a150f;color:#05130a;flex-shrink:0}
+.sql-check-item.done .sql-check-box{background:#20c96b;border-color:#20c96b}
+.sql-cta-card{display:flex;align-items:center;gap:16px;padding:22px;border:1px solid #275339;border-radius:18px;background:radial-gradient(ellipse at 0 50%,rgba(32,201,107,.14),transparent 55%),#0e1511}
+.sql-cta-card>svg{color:#20c96b;flex-shrink:0}
+.sql-cta-card>div{flex:1;min-width:0}
+.sql-cta-card h3{margin:0 0 4px;font-size:17px}
+.sql-cta-card p{margin:0;color:#99a89f;font-size:12px}
+.app.light .sql-hero,.app.light .sql-module-card,.app.light .sql-table-card,.app.light .sql-pattern-card,.app.light .sql-check-item,.app.light .sql-cta-card{background:#fff;border-color:#cfe0d5}
+.app.light .sql-code-window{background:#0e1512;border-color:#2a3c32}
+.app.light .sql-tab{background:#fff;border-color:#cfe0d5;color:#52685a}
+.app.light .sql-tab.active{background:#e4f7ec;border-color:#20c96b;color:#14783e}
+.app.light .sql-q-row{background:#f7fbf8;border-color:#d8e6dd;color:#1b2c21}
+.app.light .sql-chips code{background:#f1f8f4;border-color:#cfe0d5;color:#156578}
+.app.light .sql-stat-pills span{background:#f4faf6;border-color:#cfe0d5;color:#556b5d}
+@media(max-width:950px){.sql-hero-grid,.sql-roadmap-grid,.sql-decision-grid,.sql-windows-grid.two,.sql-patterns-grid,.sql-checklist-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.sql-hero,.sql-module-card,.sql-cta-card{padding:16px}.sql-cta-card{flex-direction:column;align-items:flex-start}}
+@media print{.sidebar,.floating-feedback,.sql-toolbar,.sql-hero-actions{display:none!important}.app .main{margin:0!important;border:0!important}}

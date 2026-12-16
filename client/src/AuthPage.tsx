@@ -59,7 +59,7 @@ export default function AuthPage({ register = false, onUser }: Props) {
             {register && <label>Confirm password<span className="auth-input"><LockKeyhole size={17}/><input autoComplete="new-password" required minLength={8} maxLength={128} type={showPassword ? 'text' : 'password'} value={confirm} onChange={e => setConfirm(e.target.value)} placeholder="Enter password again"/></span></label>}
             {!register && <div className="auth-options"><label className="auth-remember"><input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)}/> Remember me</label><button type="button" className="auth-forgot" onClick={() => setNotice('Password reset is not available yet. If you signed up with Google, continue with Google.')}>Forgot password?</button></div>}
             {error && <p className="form-error" role="alert">{error}</p>}{notice && <p className="auth-notice" role="status">{notice}</p>}
-            <button className="auth-submit" disabled={busy}>{busy ? (register ? 'Creating accountâ€¦' : 'Signing inâ€¦') : <>{register ? 'Create account' : 'Sign in'} <ArrowRight size={18}/></>}</button>
+            <button className="auth-submit" disabled={busy}>{busy ? (register ? 'Creating account…' : 'Signing in…') : <>{register ? 'Create account' : 'Sign in'} <ArrowRight size={18}/></>}</button>
           </form>
           <p className="auth-switch">{register ? 'Already have an account?' : 'New to CodePrepX?'} <Link to={register ? '/login' : '/register'}>{register ? 'Sign in' : 'Create one'}</Link></p>
 

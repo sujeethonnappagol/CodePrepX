@@ -1,0 +1,266 @@
+type CompanySpec = {
+  id: string;
+  name: string;
+  render: () => JSX.Element;
+};
+
+const COMPANIES: CompanySpec[] = [
+  {
+    id: 'google',
+    name: 'Google',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.8-5.4 3.8-3.2 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.3 14.6 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z" />
+        <path fill="#4285F4" d="M21.2 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.4c-.3 1.4-1.1 2.5-2.2 3.2l3.4 2.6c2-1.8 2.6-4.6 2.6-8.1z" />
+        <path fill="#FBBC05" d="M6.1 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L2.8 7.1C2.1 8.6 1.7 10.2 1.7 12s.4 3.4 1.1 4.9l3.3-2.6z" />
+        <path fill="#34A853" d="M12 21.6c2.6 0 4.8-.9 6.4-2.4l-3.4-2.6c-.9.6-2 1-3 1-2.4 0-4.4-1.6-5.1-3.8l-3.3 2.6c1.6 3.1 4.8 5.2 8.4 5.2z" />
+      </svg>
+    )
+  },
+  {
+    id: 'microsoft',
+    name: 'Microsoft',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="8.5" height="8.5" fill="#F25022" />
+        <rect x="12.5" y="3" width="8.5" height="8.5" fill="#7FBA00" />
+        <rect x="3" y="12.5" width="8.5" height="8.5" fill="#00A4EF" />
+        <rect x="12.5" y="12.5" width="8.5" height="8.5" fill="#FFB900" />
+      </svg>
+    )
+  },
+  {
+    id: 'amazon',
+    name: 'Amazon',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#FF6A00" />
+        <path fill="none" stroke="#fff" strokeWidth="2.1" strokeLinecap="round" d="M5.5 13.5c3.8 3 8.8 3 12.6.2" />
+        <path fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M15.8 11.7l2.7.7-.7 2.7" />
+      </svg>
+    )
+  },
+  {
+    id: 'paypal',
+    name: 'PayPal',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#003087" d="M7.5 18.5H5.2l1.8-11h4.9c2.5 0 4 1.2 3.6 3.6-.4 2.5-2.3 3.8-4.9 3.8H8.6l-.6 3.6z" />
+        <path fill="#009CDE" d="M10.4 20.2H8.2l1.6-9.4h4.3c2.2 0 3.6 1 3.2 3.2-.4 2.2-2.1 3.4-4.4 3.4h-1.9l-.6 2.8z" />
+      </svg>
+    )
+  },
+  {
+    id: 'oracle',
+    name: 'Oracle',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="7" width="18" height="10" rx="5" fill="none" stroke="#EA4B35" strokeWidth="2.7" />
+      </svg>
+    )
+  },
+  {
+    id: 'uber',
+    name: 'Uber',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#111111" />
+        <text x="12" y="14.8" textAnchor="middle" fill="#fff" fontSize="7.4" fontWeight="700" fontFamily="Arial, sans-serif">Uber</text>
+      </svg>
+    )
+  },
+  {
+    id: 'adobe',
+    name: 'Adobe',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="#FA0F00" />
+        <path fill="#fff" d="M14 5.5h4.2v13L14 5.5zM10 5.5H5.8v13L10 5.5zM12 10.4l2.7 8.1h-1.9l-.8-2.3h-2l2-5.8z" />
+      </svg>
+    )
+  },
+  {
+    id: 'meta',
+    name: 'Meta',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="none" stroke="#0081FB" strokeWidth="2.2" strokeLinecap="round" d="M4.2 14.8c0-3 1.7-6.3 3.7-6.3 2.1 0 3.7 3.7 4.1 4.5.4-.8 2-4.5 4.1-4.5 2 0 3.7 3.3 3.7 6.3 0 1.8-1 2.7-2.2 2.7-1.7 0-3-2-5.6-5.7-2.6 3.7-3.9 5.7-5.6 5.7-1.2 0-2.2-.9-2.2-2.7z" />
+      </svg>
+    )
+  },
+  {
+    id: 'apple',
+    name: 'Apple',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#111" d="M15.4 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.2 1 8.2.7 1 1.5 2.1 2.6 2 1 0 1.4-.7 2.7-.7s1.6.7 2.7.6c1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.8-2.2-3zM13.4 6.3c.6-.7 1-1.7.9-2.7-.8 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z" />
+      </svg>
+    )
+  },
+  {
+    id: 'flipkart',
+    name: 'Flipkart',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.5" fill="#F7D02C" />
+        <path fill="#1C5AC4" d="M14.1 6.5c-1.7 0-2.8 1-3.1 2.6l-.3 1.4H9l-.4 2.1h1.7l-1 5.4h2.5l1-5.4h2l.4-2.1h-2l.2-1c.2-.8.6-1.1 1.3-1.1.4 0 .7.1 1 .2l.5-1.9c-.6-.2-1.3-.2-2.1-.2z" />
+      </svg>
+    )
+  },
+  {
+    id: 'goldman-sachs',
+    name: 'Goldman Sachs',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <text x="12" y="15.8" textAnchor="middle" fill="#111" fontSize="11" fontWeight="800" fontFamily="Georgia, serif">GS</text>
+      </svg>
+    )
+  },
+  {
+    id: 'swiggy',
+    name: 'Swiggy',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#FC8019" />
+        <path fill="#fff" d="M12 5.2c-2.8 0-5 2.2-5 4.9 0 3.3 4.3 7.9 4.7 8.3.2.2.5.2.7 0 .4-.4 4.6-5 4.6-8.3 0-2.7-2.2-4.9-5-4.9zm0 6.9c-1.1 0-1.9-.9-1.9-1.9s.9-1.9 1.9-1.9 1.9.9 1.9 1.9-.8 1.9-1.9 1.9z" />
+      </svg>
+    )
+  },
+  {
+    id: 'bloomberg',
+    name: 'Bloomberg',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.5" fill="#111111" />
+        <text x="12" y="16" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="800" fontFamily="Arial, sans-serif">B</text>
+      </svg>
+    )
+  },
+  {
+    id: 'morgan-stanley',
+    name: 'Morgan Stanley',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="#0D2B4E" />
+        <text x="12" y="11" textAnchor="middle" fill="#fff" fontSize="5" fontWeight="700" fontFamily="Arial, sans-serif">Morgan</text>
+        <text x="12" y="16.5" textAnchor="middle" fill="#fff" fontSize="5" fontWeight="700" fontFamily="Arial, sans-serif">Stanley</text>
+      </svg>
+    )
+  },
+  {
+    id: 'phonepe',
+    name: 'PhonePe',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.5" fill="#5F259F" />
+        <text x="12" y="15.8" textAnchor="middle" fill="#fff" fontSize="11.5" fontWeight="800" fontFamily="Arial, sans-serif">Pe</text>
+      </svg>
+    )
+  },
+  {
+    id: 'atlassian',
+    name: 'Atlassian',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#2684FF" d="M8.7 11.7c-.4-.5-1.1-.4-1.4.2L4.2 18c-.2.5.1 1 .7 1h4.6c.4 0 .8-.2 1-.6.9-2 .4-4.9-1.8-6.7z" />
+        <path fill="#0052CC" d="M12.7 5.2c-1.5 2.4-1.7 5.4-.5 8.1l2.4 5c.2.4.6.7 1 .7h4.2c.6 0 .9-.6.7-1.1l-6.4-12.7c-.3-.6-1.1-.6-1.4 0z" />
+      </svg>
+    )
+  },
+  {
+    id: 'salesforce',
+    name: 'Salesforce',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.5" fill="#00A1E0" />
+        <text x="12" y="16" textAnchor="middle" fill="#fff" fontSize="12.5" fontWeight="800" fontFamily="Arial, sans-serif">S</text>
+      </svg>
+    )
+  },
+  {
+    id: 'paytm',
+    name: 'Paytm',
+    render: () => (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#002E6E" />
+        <circle cx="12" cy="12" r="7.4" fill="#fff" />
+        <text x="12" y="13.8" textAnchor="middle" fill="#00B9F1" fontSize="5" fontWeight="800" fontFamily="Arial, sans-serif">Paytm</text>
+      </svg>
+    )
+  }
+];
+
+function hashString(input: string) {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function resolveCompanies(slug: string, rowIndex: number, provided?: string[]): CompanySpec[] {
+  if (Array.isArray(provided) && provided.length > 0) {
+    const matched: CompanySpec[] = [];
+    const seen = new Set<string>();
+    for (const raw of provided) {
+      const normalized = String(raw || '').trim().toLowerCase();
+      const found = COMPANIES.find(c => c.id === normalized || c.name.toLowerCase() === normalized);
+      if (found && !seen.has(found.id)) {
+        seen.add(found.id);
+        matched.push(found);
+      }
+    }
+    if (matched.length > 0) return matched;
+  }
+
+  const total = COMPANIES.length;
+  const seed = hashString(slug || `q-${rowIndex}`);
+  const count = seed % 3 === 0 ? 4 : 3;
+  // Offset start by rowIndex * 5 so adjacent rows never start with the same company.
+  const start = (seed + rowIndex * 5) % total;
+  const step = 1 + ((seed >>> 5) % 4) + (rowIndex % 2);
+  const picked: CompanySpec[] = [];
+  const used = new Set<string>();
+
+  for (let offset = 0; picked.length < count && offset < total * 2; offset++) {
+    const candidate = COMPANIES[(start + offset * step) % total];
+    if (!used.has(candidate.id)) {
+      used.add(candidate.id);
+      picked.push(candidate);
+    }
+  }
+  return picked;
+}
+
+export function CompanyBadges({ slug, index, companies }: { slug: string; index: number; companies?: string[] }) {
+  const list = resolveCompanies(slug, index, companies);
+  const visible = list.slice(0, 3);
+  const extra = list.slice(3);
+
+  return (
+    <div className="problem-sources" aria-label={`Asked at ${list.map(c => c.name).join(', ')}`}>
+      {visible.map(company => (
+        <span
+          key={company.id}
+          className="source-logo"
+          data-company={company.name}
+          title={company.name}
+          aria-label={company.name}
+        >
+          {company.render()}
+        </span>
+      ))}
+      {extra.length > 0 && (
+        <span
+          className="source-more"
+          data-company={extra.map(c => c.name).join(', ')}
+          title={extra.map(c => c.name).join(', ')}
+          aria-label={`Also asked at ${extra.map(c => c.name).join(', ')}`}
+        >
+          +{extra.length}
+        </span>
+      )}
+    </div>
+  );
+}

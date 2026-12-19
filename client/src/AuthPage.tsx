@@ -20,8 +20,13 @@ export default function AuthPage({ register = false, onUser }: Props) {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [providers, setProviders] = useState<Providers>({ google: false, github: false });
+  const [providersUnreachable, setProvidersUnreachable] = useState(false);
 
-  useEffect(() => { api.get('/auth/providers').then(({ data }) => setProviders(data)).catch(() => {}); }, []);
+  useEffect(() => {
+    api.get('/auth/providers')
+      .then(({ data }) => { setProviders(data); setProvidersUnreachable(false); })
+      .catch(() => { setProvidersUnreachable(true); });
+  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setError(''); setNotice('');
@@ -48,8 +53,8 @@ export default function AuthPage({ register = false, onUser }: Props) {
           <h2>{register ? 'Create your account' : 'Sign in'}</h2>
           <p className="auth-subtitle">{register ? 'Create an account to save solved problems and notes.' : 'Continue where you left off in your learning sheet.'}</p>
           <div className="auth-socials">
-            <a className="auth-social auth-google" href={providers.google ? `${api.defaults.baseURL}/auth/google` : undefined} aria-disabled={!providers.google} onClick={e => { if (!providers.google) { e.preventDefault(); setNotice('Google sign-in is not configured on this server yet.'); } }}><span className="google-g">G</span><b>Google</b></a>
-            <a className={'auth-social auth-github' + (!providers.github ? ' unavailable' : '')} href={providers.github ? `${api.defaults.baseURL}/auth/github` : undefined} aria-disabled={!providers.github} onClick={e => { if (!providers.github) { e.preventDefault(); setNotice('GitHub sign-in is not configured on this server yet.'); } }}><Github size={18} fill="currentColor"/><b>GitHub</b></a>
+            <a className="auth-social auth-google" href={providers.google ? `${api.defaults.baseURL}/auth/google` : undefined} aria-disabled={!providers.google} onClick={e => { if (!providers.google) { e.preventDefault(); setNotice(providersUnreachable ? 'Cannot reach the CodePrepX API server. Deploy the backend and set VITE_API_URL before using Google sign-in.' : 'Google sign-in is not configured on this server yet.'); } }}><span className="google-g">G</span><b>Google</b></a>
+            <a className={'auth-social auth-github' + (!providers.github ? ' unavailable' : '')} href={providers.github ? `${api.defaults.baseURL}/auth/github` : undefined} aria-disabled={!providers.github} onClick={e => { if (!providers.github) { e.preventDefault(); setNotice(providersUnreachable ? 'Cannot reach the CodePrepX API server. Deploy the backend and set VITE_API_URL before using GitHub sign-in.' : 'GitHub sign-in is not configured on this server yet.'); } }}><Github size={18} fill="currentColor"/><b>GitHub</b></a>
           </div>
           <div className="auth-divider"><span>or continue with email</span></div>
           <form className="auth-form" onSubmit={submit}>

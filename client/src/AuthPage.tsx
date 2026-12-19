@@ -39,14 +39,14 @@ export default function AuthPage({ register = false, onUser }: Props) {
     <section className="auth-layout" aria-label={register ? 'Create a CodePrepX account' : 'Sign in to CodePrepX'}>
       <aside className="auth-story">
         <Link to="/" className="auth-brand"><span className="auth-brand-icon"><img src="/logo-mark.svg" alt=""/></span><strong>CodePrep<span>X</span><small>SINCE 2026</small></strong></Link>
-        <div className="auth-pitch"><span className="auth-kicker">YOUR DSA LEARNING SPACE</span><h1>{register ? <>Build your<br/>problem-solving <em>rhythm.</em></> : <>Welcome back<br/>to your <em>grind.</em></>}</h1><p>Pattern-based practice, personal progress and focused preparation, all in one place.</p></div>
+        <div className="auth-pitch"><span className="auth-kicker">DSA INTERVIEW WORKSPACE</span><h1>{register ? <>Structured DSA<br/>practice <em>by pattern.</em></> : <>Sign in to your<br/>DSA <em>workspace.</em></>}</h1><p>Organize interview prep by topic and pattern, track solved problems, and keep notes per question.</p></div>
         <div className="auth-highlights"><span><Check size={15}/> Learn by pattern</span><span><Check size={15}/> Track your progress</span><span><Check size={15}/> Pick up anytime</span></div>
       </aside>
       <section className="auth-form-side">
         <div className="auth-form-wrap">
           <span className="auth-kicker">{register ? 'START LEARNING' : 'WELCOME BACK'}</span>
           <h2>{register ? 'Create your account' : 'Sign in'}</h2>
-          <p className="auth-subtitle">{register ? 'Your next solved problem starts here.' : 'Pick up right where you left off.'}</p>
+          <p className="auth-subtitle">{register ? 'Create an account to save solved problems and notes.' : 'Continue where you left off in your learning sheet.'}</p>
           <div className="auth-socials">
             <a className="auth-social auth-google" href={providers.google ? `${api.defaults.baseURL}/auth/google` : undefined} aria-disabled={!providers.google} onClick={e => { if (!providers.google) { e.preventDefault(); setNotice('Google sign-in is not configured on this server yet.'); } }}><span className="google-g">G</span><b>Google</b></a>
             <a className={'auth-social auth-github' + (!providers.github ? ' unavailable' : '')} href={providers.github ? `${api.defaults.baseURL}/auth/github` : undefined} aria-disabled={!providers.github} onClick={e => { if (!providers.github) { e.preventDefault(); setNotice('GitHub sign-in is not configured on this server yet.'); } }}><Github size={18} fill="currentColor"/><b>GitHub</b></a>
@@ -62,6 +62,7 @@ export default function AuthPage({ register = false, onUser }: Props) {
             <button className="auth-submit" disabled={busy}>{busy ? (register ? 'Creating account…' : 'Signing in…') : <>{register ? 'Create account' : 'Sign in'} <ArrowRight size={18}/></>}</button>
           </form>
           <p className="auth-switch">{register ? 'Already have an account?' : 'New to CodePrepX?'} <Link to={register ? '/login' : '/register'}>{register ? 'Sign in' : 'Create one'}</Link></p>
+          <div className="auth-legal-links"><Link to="/privacy">Privacy Policy</Link><span aria-hidden="true">|</span><Link to="/terms">Terms &amp; Conditions</Link></div>
 
         </div>
       </section>

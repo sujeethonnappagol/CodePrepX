@@ -87,7 +87,7 @@ export default function QuickFeedback({ user }: { user: User | null }) {
     }
     setBusy(true);
     try {
-      const subject = rating ? `Quick Feedback (${rating}/5 ★)` : 'Quick Feedback';
+      const subject = rating ? `Quick Feedback (${rating}/5 stars)` : 'Quick Feedback';
       await api.post('/support/messages', {
         subject,
         category: 'Feedback',
@@ -201,7 +201,7 @@ export default function QuickFeedback({ user }: { user: User | null }) {
                 </div>
 
                 <p className="feedback-helper">
-                  A bug, something confusing, or a feature you wish existed — it all lands in front of the team.
+                  Report a bug, unclear explanation, or missing feature directly to the team.
                 </p>
 
                 <div className="feedback-editor">
@@ -236,7 +236,7 @@ export default function QuickFeedback({ user }: { user: User | null }) {
                 </div>
 
                 <p className="feedback-slots-note">
-                  {slotsLeft} of 2 slots left — you can send up to 2 at a time, and they free up once we have read them.
+                  {slotsLeft} of 2 slots left. You can send up to 2 at a time, and they free up once we have read them.
                 </p>
 
                 {error && <p className="form-error">{error}</p>}

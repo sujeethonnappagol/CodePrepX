@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Check, Copy, Database, ExternalLink, Printer, Search, Sparkles } from 'lucide-react';
+import { Check, Code2, Copy, Database, ExternalLink, Printer, Search } from 'lucide-react';
 import { loadUserValue, saveUserValue } from './offlineProgress';
 
 type CodeWindow = { filename: string; code: string; caption?: string };
@@ -55,18 +55,18 @@ const modules: TopicModule[] = [
     tier: 'TIER 1 · READ',
     title: 'SELECT',
     accent: '& WHERE',
-    summary: 'SELECT chooses which columns come back; WHERE filters which rows qualify — evaluated row-by-row before any grouping.',
+    summary: 'SELECT chooses which columns come back; WHERE filters which rows qualify, evaluated row-by-row before any grouping.',
     chipsTitle: 'SYNTAX & OPERATORS',
     chips: ['= != < > <= >=', 'AND · OR · NOT', 'BETWEEN a AND b', 'IN (...)', "LIKE 'a%'", 'IS NULL'],
     callout: {
       kind: 'warn',
-      label: '!',
+      label: 'NOTE',
       text: 'Use col IN (1, 2, 3) instead of chained ORs. Use BETWEEN for inclusive ranges. Wildcards: % = any chars, _ = one char.'
     },
     windows: [
       {
         filename: 'query.sql',
-        caption: 'EXAMPLE — FILTER EMPLOYEES',
+        caption: 'EXAMPLE: FILTER EMPLOYEES',
         code: `SELECT name, salary
 FROM   employees
 WHERE  dept_id IN (2, 3)
@@ -77,7 +77,7 @@ WHERE  dept_id IN (2, 3)
     questions: [
       'Return employees hired in 2023 whose salary is between 50k and 90k.',
       'Find all customers whose city is not London or Paris (watch how NULL cities behave).',
-      'Explain the difference between WHERE x != 5 and WHERE x <> 5 — are they identical?',
+      'Explain the difference between WHERE x != 5 and WHERE x <> 5. Are they identical?',
       "Why does WHERE name LIKE '%son' prevent an index from being used?",
       'Retrieve names containing exactly a 4-letter first word using LIKE patterns.'
     ]
@@ -91,13 +91,13 @@ WHERE  dept_id IN (2, 3)
     summary: 'Shape the result set: remove duplicates, sort deterministically, and page through rows. Dedupes across all selected columns, not just the first.',
     callout: {
       kind: 'warn',
-      label: '⚠',
+      label: 'WARN',
       text: 'LIMIT without ORDER BY is non-deterministic. Always pair them. Dialects differ: LIMIT n (PostgreSQL/MySQL) vs TOP n (SQL Server) vs FETCH FIRST n ROWS ONLY (ANSI/Oracle).'
     },
     windows: [
       {
         filename: 'sort.sql',
-        caption: 'ORDER BY — SORTING',
+        caption: 'ORDER BY: SORTING',
         code: `SELECT name, salary
 FROM   employees
 ORDER  BY salary DESC,
@@ -105,7 +105,7 @@ ORDER  BY salary DESC,
       },
       {
         filename: 'page.sql',
-        caption: 'LIMIT / OFFSET — PAGING',
+        caption: 'LIMIT / OFFSET: PAGING',
         code: `-- page 2, 10 rows per page
 SELECT * FROM orders
 ORDER  BY order_date DESC
@@ -116,8 +116,8 @@ LIMIT  10 OFFSET 10;`
       'Return the 5 most recent orders. What breaks if two orders share the same timestamp?',
       'List every distinct city customers live in, sorted alphabetically.',
       'Does SELECT DISTINCT a, b dedupe on a only or on the pair? Prove it.',
-      'Fetch rows 21–30 of a result ordered by salary (implement pagination).',
-      'Sort employees by department ascending, then salary descending — one query.'
+      'Fetch rows 21-30 of a result ordered by salary (implement pagination).',
+      'Sort employees by department ascending, then salary descending in one query.'
     ]
   },
   {
@@ -137,7 +137,7 @@ LIMIT  10 OFFSET 10;`
     windows: [
       {
         filename: 'agg.sql',
-        caption: 'EXAMPLE — HEADCOUNT & PAY PER DEPT',
+        caption: 'EXAMPLE: HEADCOUNT & PAY PER DEPT',
         code: `SELECT dept_id,
        COUNT(*)           AS headcount,
        ROUND(AVG(salary)) AS avg_pay
@@ -156,7 +156,7 @@ GROUP  BY dept_id;`
   {
     id: 'having-joins',
     sheet: 'SHEET 05 / 13',
-    tier: 'TIER 2–3 · SUMMARIZE + COMBINE',
+    tier: 'TIER 2-3 · SUMMARIZE + COMBINE',
     title: 'HAVING &',
     accent: 'JOINs',
     summary: 'HAVING filters groups after aggregation; JOIN stitches rows from multiple tables on a matching key.',
@@ -172,7 +172,7 @@ GROUP  BY dept_id;`
     },
     callout: {
       kind: 'warn',
-      label: '⚠',
+      label: 'WARN',
       text: "Filtering the right table in a LEFT JOIN's WHERE silently turns it into an INNER JOIN. Put such conditions in the ON clause to preserve unmatched rows."
     },
     windows: [
@@ -214,12 +214,12 @@ LEFT   JOIN departments d
     callout: {
       kind: 'tip',
       label: 'TIP',
-      text: 'Prefer EXISTS over IN for subqueries that can return NULLs — NOT IN (...NULL...) returns zero rows, a classic silent bug. CTEs also enable recursion (WITH RECURSIVE).'
+      text: 'Prefer EXISTS over IN for subqueries that can return NULLs: NOT IN (...NULL...) returns zero rows, a classic silent bug. CTEs also enable recursion (WITH RECURSIVE).'
     },
     windows: [
       {
         filename: 'subquery.sql',
-        caption: 'SUBQUERY — INLINE & CORRELATED',
+        caption: 'SUBQUERY: INLINE & CORRELATED',
         code: `-- employees paid above avg
 SELECT name, salary
 FROM   employees
@@ -230,7 +230,7 @@ WHERE  salary > (
       },
       {
         filename: 'cte.sql',
-        caption: 'CTE — THE READABLE WAY',
+        caption: 'CTE: THE READABLE WAY',
         code: `WITH dept_avg AS (
   SELECT dept_id,
          AVG(salary) AS a
@@ -245,10 +245,10 @@ WHERE  e.salary > d.a;`
     ],
     questions: [
       "Find employees who earn more than their department's average salary.",
-      'Rewrite a correlated subquery as a JOIN — which does the planner prefer?',
+      'Rewrite a correlated subquery as a JOIN. Which does the planner prefer?',
       'Why can NOT IN with a NULL in the list return no rows? Fix it with NOT EXISTS.',
       "Use a recursive CTE to list an employee's full management chain.",
-      'Generate a date series (Jan 1–31) using WITH RECURSIVE.'
+      'Generate a date series (Jan 1-31) using WITH RECURSIVE.'
     ]
   },
   {
@@ -257,13 +257,13 @@ WHERE  e.salary > d.a;`
     tier: 'TIER 4 · ANALYZE',
     title: 'CASE WHEN &',
     accent: 'String Functions',
-    summary: "CASE is SQL's if/else — it powers bucketing, conditional aggregation, and pivots. String functions clean and reshape text.",
+    summary: "CASE is SQL's if/else: it powers bucketing, conditional aggregation, and pivots. String functions clean and reshape text.",
     chipsTitle: 'STRING FUNCTIONS',
     chips: ['CONCAT(a,b)', 'UPPER / LOWER', 'LENGTH()', 'SUBSTRING(s,p,n)', 'TRIM()', 'REPLACE(s,a,b)', 'LEFT / RIGHT', 'POSITION / INSTR'],
     windows: [
       {
         filename: 'case.sql',
-        caption: 'CASE — CONDITIONAL LOGIC & PIVOT',
+        caption: 'CASE: CONDITIONAL LOGIC & PIVOT',
         code: `SELECT name,
   CASE WHEN salary >= 100000 THEN 'Senior'
        WHEN salary >= 60000  THEN 'Mid'
@@ -295,13 +295,13 @@ FROM   customers;`
     tier: 'TIER 4 · ANALYZE',
     title: 'Date Functions &',
     accent: 'NULL Handling',
-    summary: 'Dates drive every time-series report. NULLs are SQL’s "unknown" — they break equality and quietly skip aggregates.',
+    summary: 'Dates drive every time-series report. NULLs represent unknown values, break equality comparisons, and are skipped by column aggregates.',
     chipsTitle: 'DATE & NULL FUNCTIONS',
     chips: ['NOW() / CURRENT_DATE', "DATE_TRUNC('month', d)", 'EXTRACT(YEAR FROM d)', 'DATEDIFF / AGE', 'IS NULL / IS NOT NULL', 'COALESCE(a, b, c)', 'NULLIF(a, b)'],
     callout: {
       kind: 'warn',
-      label: '⚠',
-      text: 'NULL = NULL is not TRUE — it is UNKNOWN. Use IS NULL. And NULLIF(x, 0) is the standard guard against divide-by-zero.'
+      label: 'WARN',
+      text: 'NULL = NULL is not TRUE, it is UNKNOWN. Use IS NULL. And NULLIF(x, 0) is the standard guard against divide-by-zero.'
     },
     windows: [
       {
@@ -336,7 +336,7 @@ FROM   orders;`
     tier: 'TIER 4 · ANALYZE',
     title: 'Set Operations &',
     accent: 'Window Functions',
-    summary: 'Set ops stack result sets vertically. Window functions compute across rows without collapsing them — the single most powerful interview skill.',
+    summary: 'Set ops stack result sets vertically. Window functions compute across rows without collapsing them, which makes them essential for ranking and running totals.',
     table: {
       title: 'SET OPERATIONS',
       headers: ['Operator', 'Behavior'],
@@ -348,16 +348,16 @@ FROM   orders;`
       ]
     },
     chipsTitle: 'WINDOW FUNCTIONS',
-    chips: ['ROW_NUMBER()', 'RANK / DENSE_RANK', 'LAG / LEAD', 'NTILE(n)', 'SUM() OVER — running total', 'FIRST_VALUE / LAST_VALUE'],
+    chips: ['ROW_NUMBER()', 'RANK / DENSE_RANK', 'LAG / LEAD', 'NTILE(n)', 'SUM() OVER: running total', 'FIRST_VALUE / LAST_VALUE'],
     callout: {
       kind: 'tip',
       label: 'TIP',
-      text: 'LAG/LEAD unlock period-over-period math (MoM, YoY). Window functions run after WHERE/GROUP BY — so to filter on them, wrap the query in a CTE.'
+      text: 'LAG/LEAD unlock period-over-period math (MoM, YoY). Window functions run after WHERE/GROUP BY, so wrap the query in a CTE before filtering on them.'
     },
     windows: [
       {
         filename: 'window.sql',
-        caption: 'WINDOW FUNCTIONS — THE ANATOMY',
+        caption: 'WINDOW FUNCTIONS: THE ANATOMY',
         code: `-- RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC)
 --  ^function      ^reset per group      ^ranking basis
 
@@ -500,12 +500,12 @@ FROM   logins;
 ];
 
 const top6Bugs = [
-  '1. NOT IN with NULLs returns nothing — use NOT EXISTS.',
-  "2. WHERE filter on a LEFT JOIN's right table kills the outer join.",
+  '1. NOT IN with NULLs returns nothing; use NOT EXISTS.',
+  "2. WHERE filter on a LEFT JOIN's right table turns it into an INNER JOIN.",
   '3. COUNT(col) silently skips NULLs.',
-  '4. LIMIT without ORDER BY = random rows.',
+  '4. LIMIT without ORDER BY returns arbitrary row ordering.',
   '5. SELECT columns not in GROUP BY.',
-  '6. Integer division: 5 / 2 = 2 — cast to decimal first.'
+  '6. Integer division (5 / 2 = 2); cast to decimal first.'
 ];
 
 const checklistItems = [
@@ -581,23 +581,24 @@ export default function SqlGuide() {
   ), [query]);
 
   const showSection = (name: typeof tab) => tab === 'all' || tab === name;
+  const totalSqlQuestions = modules.reduce((sum, mod) => sum + mod.questions.length, 0);
 
   return (
     <div className="sql-guide">
       <section className="sql-hero">
-        <div className="sql-hero-pill"><span className="live-dot"/>THE DEVELOPER&apos;S FIELD GUIDE</div>
+        <div className="sql-hero-pill"><span className="live-dot"/>SQL REFERENCE GUIDE</div>
         <div className="sql-hero-grid">
           <div>
             <h1>SQL Queries <span>in Depth</span></h1>
-            <p className="sql-hero-kicker">BASICS → INTERVIEW LEVEL</p>
+            <p className="sql-hero-kicker">BASICS TO INTERVIEW LEVEL</p>
             <p className="sql-hero-sub">
-              A complete roadmap through every SQL query concept engineers get tested on — execution order,
-              joins, CTEs, window functions, interview patterns, and 40+ worked practice questions.
+              A structured reference through core SQL query concepts tested in technical interviews:
+              execution order, joins, CTEs, window functions, interview patterns, and {totalSqlQuestions} practice questions.
             </p>
             <div className="sql-stat-pills">
-              <span><b>16</b> core topics</span>
-              <span><b>13</b> query patterns</span>
-              <span><b>40+</b> practice Qs</span>
+              <span><b>{modules.length}</b> core modules</span>
+              <span><b>{patternPlaybooks.length}</b> query patterns</span>
+              <span><b>{totalSqlQuestions}</b> practice Qs</span>
               <span><b>{checked.length}/{checklistItems.length}</b> checklist</span>
             </div>
             <div className="sql-hero-actions">
@@ -618,8 +619,8 @@ export default function SqlGuide() {
           {[
             ['all', 'All sheets'],
             ['roadmap', '01 Roadmap'],
-            ['concepts', '02–09 Core SQL'],
-            ['patterns', '10–11 Patterns'],
+            ['concepts', '02-09 Core SQL'],
+            ['patterns', '10-11 Patterns'],
             ['decision', '12 Decision guide'],
             ['checklist', '13 Checklist']
           ].map(([id, label]) => (
@@ -646,16 +647,16 @@ export default function SqlGuide() {
           <div className="sql-section-head">
             <span className="eyebrow">SHEET 01 · START HERE</span>
             <h2>The SQL Learning <span>Roadmap</span></h2>
-            <p className="muted">Learn in the order the query engine actually thinks. Each stage unlocks the next.</p>
+            <p className="muted">Learn in the order the query engine actually evaluates clauses. Each stage unlocks the next.</p>
           </div>
-          <SqlCodeBlock filename="logical order of evaluation" caption="EXECUTION ORDER — HOW SQL REALLY RUNS" code={executionOrderCode}/>
+          <SqlCodeBlock filename="logical order of evaluation" caption="EXECUTION ORDER: HOW SQL REALLY RUNS" code={executionOrderCode}/>
           <div className="sql-callout tip">
             <b>TIP</b>
-            <span>This is the most-asked conceptual question. It explains why you cannot use a SELECT alias in WHERE, but you can in ORDER BY.</span>
+            <span>This explains why you cannot use a SELECT alias in WHERE, while ORDER BY can reference it.</span>
           </div>
           <div className="sql-roadmap-grid">
             <div className="sql-table-card">
-              <h3>THE 4 TIERS — WHAT TO MASTER, IN ORDER</h3>
+              <h3>THE 4 TIERS: WHAT TO MASTER, IN ORDER</h3>
               <table className="sql-table">
                 <thead><tr><th>Tier</th><th>Concepts</th></tr></thead>
                 <tbody>
@@ -670,7 +671,7 @@ export default function SqlGuide() {
             </div>
             <div className="sql-callout rule">
               <b>RULE OF THUMB</b>
-              <span>Do not touch window functions until GROUP BY and JOINs feel automatic. 80% of interview problems live in Tiers 2–3; window functions are the differentiator that gets offers.</span>
+              <span>Master GROUP BY and JOINs before moving to window functions. Most interview queries combine Tiers 2-3, and window functions handle ranking and period comparisons.</span>
             </div>
           </div>
           <SqlCodeBlock filename="schema.sql" caption="SAMPLE SCHEMA USED ACROSS THIS GUIDE" code={sampleSchemaCode}/>
@@ -680,7 +681,7 @@ export default function SqlGuide() {
       {showSection('concepts') && (
         <section className="sql-section">
           <div className="sql-section-head">
-            <span className="eyebrow">SHEETS 02–09 · CORE CONCEPTS</span>
+            <span className="eyebrow">SHEETS 02-09 · CORE CONCEPTS</span>
             <h2>From Filtering to <span>Window Functions</span></h2>
           </div>
           <div className="sql-module-list">
@@ -717,7 +718,7 @@ export default function SqlGuide() {
                   </div>
                 )}
                 <div className="sql-questions">
-                  <span className="sql-questions-label"><Sparkles size={13}/> PRACTICE — INTERVIEW QUESTIONS</span>
+                  <span className="sql-questions-label"><Code2 size={13}/> PRACTICE: INTERVIEW QUESTIONS</span>
                   {mod.questions.map((question, idx) => {
                     const qKey = `${mod.id}-q${idx + 1}`;
                     const done = solvedQs.includes(qKey);
@@ -739,7 +740,7 @@ export default function SqlGuide() {
       {showSection('patterns') && (
         <section className="sql-section">
           <div className="sql-section-head">
-            <span className="eyebrow">SHEETS 10–11 · MUST-KNOW PATTERNS</span>
+            <span className="eyebrow">SHEETS 10-11 · MUST-KNOW PATTERNS</span>
             <h2>Interview Patterns <span>Playbook</span></h2>
             <p className="muted">Memorize the query shape, not the exact column names.</p>
           </div>
@@ -752,7 +753,7 @@ export default function SqlGuide() {
             ))}
           </div>
           <div className="sql-table-card sql-rankings-card">
-            <h3>RANKINGS — PICK THE RIGHT FUNCTION</h3>
+            <h3>RANKINGS: PICK THE RIGHT FUNCTION</h3>
             <table className="sql-table">
               <thead><tr><th>salary</th><th>ROW_NUMBER</th><th>RANK</th><th>DENSE_RANK</th><th>Notes</th></tr></thead>
               <tbody>
@@ -801,7 +802,7 @@ export default function SqlGuide() {
             <table className="sql-table">
               <thead><tr><th>Function</th><th>Ties</th><th>Gaps after ties?</th><th>Use for</th></tr></thead>
               <tbody>
-                <tr><td><b>ROW_NUMBER</b></td><td>Broken arbitrarily — always unique</td><td>N/A</td><td>Dedup, exact Top-N, pagination</td></tr>
+                <tr><td><b>ROW_NUMBER</b></td><td>Broken arbitrarily, always unique</td><td>N/A</td><td>Dedup, exact Top-N, pagination</td></tr>
                 <tr><td><b>RANK</b></td><td>Same rank</td><td>Yes (1, 2, 2, 4)</td><td>Leaderboards / Olympic ranking</td></tr>
                 <tr><td><b>DENSE_RANK</b></td><td>Same rank</td><td>No (1, 2, 2, 3)</td><td>Nth-highest distinct value</td></tr>
               </tbody>

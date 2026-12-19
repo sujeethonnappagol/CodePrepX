@@ -24,7 +24,8 @@ Without a database the client still presents its built-in learning catalog; acco
 
 - Deploy `client` as a Vercel Vite app. Set `VITE_API_URL` to the public API origin (including `/api`).
 - Deploy the API to Render from the repository Blueprint in `render.yaml`. It runs from `server` with `npm install` and `npm start`, and checks `/api/health` before routing traffic.
-- During Blueprint setup, provide `MONGODB_URI` (your Atlas connection string) and `CLIENT_ORIGIN` (the exact deployed frontend origin, without a trailing slash). Render generates `JWT_SECRET` for the service.
+- During Blueprint setup, provide `MONGODB_URI` (your Atlas connection string) and `CLIENT_ORIGIN` (the deployed frontend origin or comma-separated custom domain origins such as `https://yourdomain.com,https://www.yourdomain.com`, without trailing slashes). Render generates `JWT_SECRET` for the service.
+- When connecting a custom domain in Vercel/Render, bind DNS to your frontend and API domains, update `CLIENT_ORIGIN`, `VITE_API_URL`, and OAuth callback URLs (`GOOGLE_CALLBACK_URL`, `GITHUB_CALLBACK_URL`) to match the custom domain, and keep `COOKIE_SECURE=true`.
 - In MongoDB Atlas, allow connections from the Render service's outbound IP addresses. Avoid opening Atlas access to all IPs for a production database.
 - HTTPS is required for secure cookies. The Blueprint sets `COOKIE_SAME_SITE=none` and `COOKIE_SECURE=true` for a separately hosted frontend and API.
 - Optional Google and GitHub sign-in need their client IDs and secrets added as Render environment variables. Set each provider's callback URL to `https://<your-render-service>.onrender.com/api/auth/google/callback` or `/api/auth/github/callback`, and register that exact URL with the provider.

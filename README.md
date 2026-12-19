@@ -22,7 +22,7 @@ Without a database the client still presents its built-in learning catalog; acco
 
 ## Production
 
-- Deploy `client` as a Vercel Vite app. Set `VITE_API_URL` to the public API origin (including `/api`).
+- Deploy `client` to **Cloudflare Workers** with Static Assets (`client/wrangler.jsonc`, SPA routing via `not_found_handling: "single-page-application"`). Set `VITE_API_URL` at build time to the public API origin (including `/api`), then run `npm run deploy:cf` (or `npx wrangler deploy` inside `client/`).
 - Deploy the API to Render from the repository Blueprint in `render.yaml`. It runs from `server` with `npm install` and `npm start`, and checks `/api/health` before routing traffic.
 - During Blueprint setup, provide `MONGODB_URI` (your Atlas connection string) and `CLIENT_ORIGIN` (the deployed frontend origin or comma-separated custom domain origins such as `https://yourdomain.com,https://www.yourdomain.com`, without trailing slashes). Render generates `JWT_SECRET` for the service.
 - When connecting a custom domain in Vercel/Render, bind DNS to your frontend and API domains, update `CLIENT_ORIGIN`, `VITE_API_URL`, and OAuth callback URLs (`GOOGLE_CALLBACK_URL`, `GITHUB_CALLBACK_URL`) to match the custom domain, and keep `COOKIE_SECURE=true`.

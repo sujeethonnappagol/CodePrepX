@@ -8,5 +8,7 @@ client_secret*.json
 credentials*.json
 *.pem
 *.tsbuildinfo
+.wrangler
+.dev.vars*
 .DS_Store
 *.log

@@ -4,6 +4,7 @@ import { ArrowRight, Check, Eye, EyeOff, Github, LockKeyhole, Mail } from 'lucid
 import { api } from './api';
 import { setActiveUserId } from './offlineProgress';
 import { usePageSeo } from './seo';
+import { GoogleLogo } from './companyBadges';
 
 type User = { id: string; name: string; email?: string; role: string };
 type Props = { register?: boolean; onUser: (user: User) => void };
@@ -60,7 +61,7 @@ export default function AuthPage({ register = false, onUser }: Props) {
           <h2>{register ? 'Create your account' : 'Sign in'}</h2>
           <p className="auth-subtitle">{register ? 'Create an account to save solved problems and notes.' : 'Continue where you left off in your learning sheet.'}</p>
           <div className="auth-socials">
-            <a className="auth-social auth-google" href={providers.google ? `${api.defaults.baseURL}/auth/google` : undefined} aria-disabled={!providers.google} onClick={e => { if (!providers.google) { e.preventDefault(); setNotice(providersUnreachable ? 'Cannot reach the CodePrepX API server. Deploy the backend and set VITE_API_URL before using Google sign-in.' : 'Google sign-in is not configured on this server yet.'); } }}><span className="google-g">G</span><b>Google</b></a>
+            <a className="auth-social auth-google" href={providers.google ? `${api.defaults.baseURL}/auth/google` : undefined} aria-disabled={!providers.google} onClick={e => { if (!providers.google) { e.preventDefault(); setNotice(providersUnreachable ? 'Cannot reach the CodePrepX API server. Deploy the backend and set VITE_API_URL before using Google sign-in.' : 'Google sign-in is not configured on this server yet.'); } }}><GoogleLogo className="google-g"/><b>Google</b></a>
             <a className={'auth-social auth-github' + (!providers.github ? ' unavailable' : '')} href={providers.github ? `${api.defaults.baseURL}/auth/github` : undefined} aria-disabled={!providers.github} onClick={e => { if (!providers.github) { e.preventDefault(); setNotice(providersUnreachable ? 'Cannot reach the CodePrepX API server. Deploy the backend and set VITE_API_URL before using GitHub sign-in.' : 'GitHub sign-in is not configured on this server yet.'); } }}><Github size={18} fill="currentColor"/><b>GitHub</b></a>
           </div>
           <div className="auth-divider"><span>or continue with email</span></div>

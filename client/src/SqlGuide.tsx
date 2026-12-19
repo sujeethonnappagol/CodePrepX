@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Check, Code2, Copy, Database, ExternalLink, Printer, Search } from 'lucide-react';
 import { loadUserValue, saveUserValue } from './offlineProgress';
+import { getSiteUrl, usePageSeo } from './seo';
 
 type CodeWindow = { filename: string; code: string; caption?: string };
 type TopicModule = {
@@ -582,6 +583,72 @@ export default function SqlGuide() {
 
   const showSection = (name: typeof tab) => tab === 'all' || tab === name;
   const totalSqlQuestions = modules.reduce((sum, mod) => sum + mod.questions.length, 0);
+  const siteUrl = getSiteUrl();
+
+  usePageSeo({
+    title: 'SQL Queries in Depth | CodePrepX Field Guide',
+    description: `Master SQL interview queries on CodePrepX: logical execution order, JOIN types, subqueries, CTEs, NULL handling, window functions (ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD), and ${totalSqlQuestions} practice questions.`,
+    path: '/student/sql',
+    ogType: 'article',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'TechArticle',
+        headline: 'SQL Queries in Depth: Interview Field Guide',
+        description: 'Structured guide covering SQL logical execution order, SELECT/WHERE, GROUP BY/HAVING, JOINs, CTEs, CASE, NULLs, and window functions.',
+        url: `${siteUrl}/student/sql`,
+        author: { '@type': 'Organization', name: 'CodePrepX', url: `${siteUrl}/` },
+        publisher: { '@type': 'Organization', name: 'CodePrepX', url: `${siteUrl}/` },
+        proficiencyLevel: 'Beginner to Interview Level'
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'What is the logical execution order of a SQL query?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'SQL engines evaluate clauses in this logical order: 1. FROM / JOIN, 2. WHERE, 3. GROUP BY, 4. HAVING, 5. SELECT, 6. DISTINCT, 7. ORDER BY, 8. LIMIT / OFFSET. This explains why SELECT aliases cannot be used in WHERE but can be used in ORDER BY.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'What is the difference between WHERE and HAVING in SQL?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'WHERE filters individual rows before GROUP BY runs and cannot use aggregate functions. HAVING filters collapsed groups after GROUP BY runs and can evaluate aggregate functions like COUNT(*) or SUM().'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'What is the difference between ROW_NUMBER, RANK, and DENSE_RANK?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'ROW_NUMBER assigns unique sequential integers with no ties. RANK assigns equal rank to tied rows and leaves gaps after ties (1, 2, 2, 4). DENSE_RANK assigns equal rank to tied rows with no gaps (1, 2, 2, 3).'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Why can filtering the right table in a LEFT JOIN WHERE clause break the outer join?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Unmatched left rows have NULL values for right-table columns. A WHERE condition on the right table discards those NULL rows, turning the LEFT JOIN into an INNER JOIN. Move the right-table filter into the ON clause to keep unmatched left rows.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Why does NOT IN fail when the subquery contains NULL?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Comparing any value with NULL evaluates to UNKNOWN rather than TRUE, causing NOT IN (a, b, NULL) to return zero rows. Use NOT EXISTS or filter out NULLs inside the subquery.'
+            }
+          }
+        ]
+      }
+    ]
+  });
 
   return (
     <div className="sql-guide">

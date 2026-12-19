@@ -3,12 +3,19 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Eye, EyeOff, Github, LockKeyhole, Mail } from 'lucide-react';
 import { api } from './api';
 import { setActiveUserId } from './offlineProgress';
+import { usePageSeo } from './seo';
 
 type User = { id: string; name: string; email?: string; role: string };
 type Props = { register?: boolean; onUser: (user: User) => void };
 type Providers = { google: boolean; github: boolean };
 
 export default function AuthPage({ register = false, onUser }: Props) {
+  usePageSeo({
+    title: register ? 'Create Account | CodePrepX' : 'Sign In | CodePrepX',
+    description: 'Sign in or create a CodePrepX account to sync your DSA problem progress, bookmarks, and notes.',
+    path: register ? '/register' : '/login',
+    noindex: true
+  });
   const navigate = useNavigate();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');

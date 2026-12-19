@@ -1,0 +1,43 @@
+# CodePrepX
+
+> Pattern-first Data Structures, Algorithms, and SQL interview preparation platform organizing 17 DSA topics and 386 curated practice problems alongside an interactive SQL Queries in Depth reference guide.
+
+## Core Pages
+
+- [Pattern Wise DSA Sheet](https://codeprepx.codeprepx-client.workers.dev/student/patterns): Complete topic-by-topic curriculum organized by underlying problem-solving pattern with difficulty tags and problem links.
+- [DSA Question Bank](https://codeprepx.codeprepx-client.workers.dev/student/problems): Searchable index of 386 DSA problems grouped by topic, subtopic pattern, and Easy/Medium/Hard difficulty progression.
+- [SQL Queries in Depth](https://codeprepx.codeprepx-client.workers.dev/student/sql): Technical SQL interview field guide covering query execution order, joins, CTEs, subqueries, NULL handling, window functions, and interview query patterns.
+- [Privacy Policy](https://codeprepx.codeprepx-client.workers.dev/privacy): Account, cookie, and data handling disclosures for CodePrepX.
+- [Terms and Conditions](https://codeprepx.codeprepx-client.workers.dev/terms): Terms governing usage of the CodePrepX platform.
+
+## DSA Topics and Patterns
+
+- **Array** (24 problems): Two-Pointer, Sliding Window, Prefix Sum, Kadane’s Algorithm
+- **Strings** (11 problems): Two-Pointer (Palindrome), Sliding Window (String)
+- **Binary Search** (23 problems): Classic Binary Search, Lower / Upper Bound, Binary Search on Answers, Search in 2D Matrix
+- **Stack** (32 problems): Monotonic Stack, Expression Evaluation, Stack Simulation / Undo Operation, Parenthesis & Scoring, Stack-Based Design, Stack + Greedy, Recursive Stack
+- **Queue** (6 problems): Queue Implementation & Circular Queue, Queue Simulation / FIFO Processing
+- **Recursion** (20 problems): Linear Recursion, Non-Linear Recursion, Divide & Conquer, Recursion on LinkedList/Stack, Subsequences
+- **Linked List** (29 problems): Basic Operations, Fast and Slow Pointers, Reversal Pattern, Merge / Sort, LinkedList with Stack/HashMap
+- **Double Linked List** (9 problems): Basic DLL Operations, Merge / Sort / Reorder
+- **HashMap** (5 problems): Frequency Map / Counting, Prefix-Sum with Map
+- **Binary Tree** (54 problems): DFS Traversals, BFS / Level-Order, Lowest Common Ancestor, Serialization / Construction, BST
+- **Graph** (43 problems): BFS Pattern, DFS (Connectivity), Topological Sort, MST / Union-Find, Dijkstra (Weighted), Bellman-Ford, Floyd-Warshall
+- **Heap** (16 problems): Implementation of Heap, Top-K Elements, Merge K Sorted, Huffman pattern
+- **Backtracking** (24 problems): Choice-Based Backtracking, Constraint-Based Backtracking, Grid / Path Backtracking, Decision Tree / Sequence Generation
+- **Greedy** (18 problems): Intervals & Reach, Sorting / Local Choice
+- **Dynamic Programming** (45 problems): 1D / Linear DP, 2D / Grid DP, DP on Strings, Knapsack / Subset Sum, DP on Trees / DAGs, DP on Intervals, DP on Stocks
+- **Trie** (11 problems): Basic Trie Operations, Word Break / Segmentation, Bitwise Trie / XOR
+- **Bit Manipulation** (16 problems): Basic Bit Operations, Subsets / Bitmask, Advanced XOR
+
+## SQL Interview Topics Covered
+
+- Logical query execution order: FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT/OFFSET
+- Filtering and aggregates: SELECT, WHERE, COUNT, SUM, AVG, MIN, MAX, HAVING
+- Combining tables: INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL JOIN, anti-joins, self-joins
+- Composing queries: Subqueries, Common Table Expressions (CTEs), recursive CTEs, UNION/UNION ALL, INTERSECT, EXCEPT
+- Analytics and edge cases: CASE WHEN pivots, COALESCE, NULLIF, ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, running totals
+
+## Sitemap
+
+- [XML Sitemap](https://codeprepx.codeprepx-client.workers.dev/sitemap.xml)

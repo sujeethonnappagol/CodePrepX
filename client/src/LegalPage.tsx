@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, FileText, ShieldCheck } from 'lucide-react';
+import { getSiteUrl, usePageSeo } from './seo';
 
 type Props = {
   kind: 'privacy' | 'terms';
@@ -10,8 +11,24 @@ const UPDATED_DATE = 'December 19, 2026';
 
 export default function LegalPage({ kind, signedIn = false }: Props) {
   const isPrivacy = kind === 'privacy';
-  const backPath = signedIn ? '/student/dashboard' : '/login';
-  const backLabel = signedIn ? 'Back to workspace' : 'Back to sign in';
+  const backPath = signedIn ? '/student/dashboard' : '/';
+  const backLabel = signedIn ? 'Back to workspace' : 'Back to CodePrepX';
+  const siteUrl = getSiteUrl();
+
+  usePageSeo({
+    title: isPrivacy ? 'Privacy Policy | CodePrepX' : 'Terms and Conditions | CodePrepX',
+    description: isPrivacy
+      ? 'Read the CodePrepX Privacy Policy explaining account details, HTTP-only session cookies, offline localStorage progress sync, and support inquiries.'
+      : 'Read the CodePrepX Terms and Conditions covering user accounts, acceptable use, educational DSA/SQL materials, and external links.',
+    path: isPrivacy ? '/privacy' : '/terms',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: isPrivacy ? 'Privacy Policy' : 'Terms and Conditions',
+      url: `${siteUrl}${isPrivacy ? '/privacy' : '/terms'}`,
+      isPartOf: { '@type': 'WebSite', name: 'CodePrepX', url: `${siteUrl}/` }
+    }
+  });
 
   return (
     <main className="legal-page">

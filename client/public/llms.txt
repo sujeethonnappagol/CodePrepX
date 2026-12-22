@@ -1,16 +1,15 @@
 # CodePrepX
 
-> Pattern-first Data Structures, Algorithms, and SQL interview preparation platform organizing 17 DSA topics and 386 curated practice problems alongside an interactive SQL Queries in Depth reference guide.
+> Pattern-first Data Structures, Algorithms, and SQL interview preparation platform organizing 17 DSA topics and 386 curated practice problems alongside an interactive SQL Queries in Depth reference guide. Sign in or register to enter the workspace.
 
-## Core Pages
+## Public Entry Pages
 
-- [Pattern Wise DSA Sheet](https://codeprepx.codeprepx-client.workers.dev/student/patterns): Complete topic-by-topic curriculum organized by underlying problem-solving pattern with difficulty tags and problem links.
-- [DSA Question Bank](https://codeprepx.codeprepx-client.workers.dev/student/problems): Searchable index of 386 DSA problems grouped by topic, subtopic pattern, and Easy/Medium/Hard difficulty progression.
-- [SQL Queries in Depth](https://codeprepx.codeprepx-client.workers.dev/student/sql): Technical SQL interview field guide covering query execution order, joins, CTEs, subqueries, NULL handling, window functions, and interview query patterns.
-- [Privacy Policy](https://codeprepx.codeprepx-client.workers.dev/privacy): Account, cookie, and data handling disclosures for CodePrepX.
-- [Terms and Conditions](https://codeprepx.codeprepx-client.workers.dev/terms): Terms governing usage of the CodePrepX platform.
+- [Sign In](https://codeprepx.dpdns.org/login): Sign in with email, Google, or GitHub to access your DSA Pattern Wise Sheet, SQL Queries in Depth guide, and progress tracker.
+- [Create Account](https://codeprepx.dpdns.org/register): Register for a free CodePrepX account.
+- [Privacy Policy](https://codeprepx.dpdns.org/privacy): Account, cookie, and data handling disclosures for CodePrepX.
+- [Terms and Conditions](https://codeprepx.dpdns.org/terms): Terms governing usage of the CodePrepX platform.
 
-## DSA Topics and Patterns
+## Protected Workspace Curriculum (Requires Sign-In)
 
 - **Array** (24 problems): Two-Pointer, Sliding Window, Prefix Sum, Kadane’s Algorithm
 - **Strings** (11 problems): Two-Pointer (Palindrome), Sliding Window (String)
@@ -30,7 +29,7 @@
 - **Trie** (11 problems): Basic Trie Operations, Word Break / Segmentation, Bitwise Trie / XOR
 - **Bit Manipulation** (16 problems): Basic Bit Operations, Subsets / Bitmask, Advanced XOR
 
-## SQL Interview Topics Covered
+## SQL Interview Topics Inside Workspace
 
 - Logical query execution order: FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT/OFFSET
 - Filtering and aggregates: SELECT, WHERE, COUNT, SUM, AVG, MIN, MAX, HAVING
@@ -40,4 +39,4 @@
 
 ## Sitemap
 
-- [XML Sitemap](https://codeprepx.codeprepx-client.workers.dev/sitemap.xml)
+- [XML Sitemap](https://codeprepx.dpdns.org/sitemap.xml)

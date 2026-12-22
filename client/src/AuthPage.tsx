@@ -12,10 +12,12 @@ type Providers = { google: boolean; github: boolean };
 
 export default function AuthPage({ register = false, onUser }: Props) {
   usePageSeo({
-    title: register ? 'Create Account | CodePrepX' : 'Sign In | CodePrepX',
-    description: 'Sign in or create a CodePrepX account to sync your DSA problem progress, bookmarks, and notes.',
+    title: register ? 'Create Account | CodePrepX' : 'CodePrepX | Sign In for Pattern-Wise DSA & SQL Prep',
+    description: register
+      ? 'Create a CodePrepX account to access pattern-wise DSA practice sheets, the SQL Queries in Depth guide, bookmarks, and progress tracking.'
+      : 'Sign in or register on CodePrepX to access pattern-wise DSA interview sheets, curated problems, the SQL Queries in Depth guide, and progress tracking.',
     path: register ? '/register' : '/login',
-    noindex: true
+    noindex: false
   });
   const navigate = useNavigate();
   const [name, setName] = useState('');

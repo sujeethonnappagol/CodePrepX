@@ -9,7 +9,7 @@ type SeoOptions = {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 };
 
-const DEFAULT_SITE_URL = 'https://codeprepx.codeprepx-client.workers.dev';
+const DEFAULT_SITE_URL = 'https://codeprepx.dpdns.org';
 
 export function getSiteUrl() {
   const configured = String(import.meta.env.VITE_SITE_URL || '').trim().replace(/\/$/, '');

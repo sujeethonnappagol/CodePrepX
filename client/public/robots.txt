@@ -1,36 +1,47 @@
 User-agent: *
-Allow: /
-Allow: /student/patterns
-Allow: /student/problems
-Allow: /student/sql
-Allow: /problem/
+Allow: /login
+Allow: /register
 Allow: /privacy
 Allow: /terms
 Allow: /llms.txt
+Disallow: /student/
+Disallow: /problem/
 Disallow: /admin/
 Disallow: /api/
-Disallow: /login
-Disallow: /register
-Disallow: /student/profile
-Disallow: /student/messages
-Disallow: /student/contact
-Disallow: /student/revision
-Disallow: /student/bookmarks
-Disallow: /student/progress
 
 User-agent: OAI-SearchBot
-Allow: /
+Allow: /login
+Allow: /register
+Allow: /privacy
+Allow: /terms
+Allow: /llms.txt
 
 User-agent: ChatGPT-User
-Allow: /
+Allow: /login
+Allow: /register
+Allow: /privacy
+Allow: /terms
+Allow: /llms.txt
 
 User-agent: PerplexityBot
-Allow: /
+Allow: /login
+Allow: /register
+Allow: /privacy
+Allow: /terms
+Allow: /llms.txt
 
 User-agent: ClaudeBot
-Allow: /
+Allow: /login
+Allow: /register
+Allow: /privacy
+Allow: /terms
+Allow: /llms.txt
 
 User-agent: Google-Extended
-Allow: /
+Allow: /login
+Allow: /register
+Allow: /privacy
+Allow: /terms
+Allow: /llms.txt
 
-Sitemap: https://codeprepx.codeprepx-client.workers.dev/sitemap.xml
+Sitemap: https://codeprepx.dpdns.org/sitemap.xml

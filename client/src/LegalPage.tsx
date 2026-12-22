@@ -11,8 +11,8 @@ const UPDATED_DATE = 'December 19, 2026';
 
 export default function LegalPage({ kind, signedIn = false }: Props) {
   const isPrivacy = kind === 'privacy';
-  const backPath = signedIn ? '/student/dashboard' : '/';
-  const backLabel = signedIn ? 'Back to workspace' : 'Back to CodePrepX';
+  const backPath = signedIn ? '/student/dashboard' : '/login';
+  const backLabel = signedIn ? 'Back to workspace' : 'Back to sign in';
   const siteUrl = getSiteUrl();
 
   usePageSeo({

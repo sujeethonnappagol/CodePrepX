@@ -7,7 +7,7 @@ const clientDir = path.resolve(__dirname, '..');
 const publicDir = path.join(clientDir, 'public');
 const patternSheetPath = path.join(clientDir, 'src', 'patternSheet.json');
 
-const siteUrl = String(process.env.VITE_SITE_URL || 'https://codeprepx.codeprepx-client.workers.dev').replace(/\/$/, '');
+const siteUrl = String(process.env.VITE_SITE_URL || 'https://codeprepx.dpdns.org').replace(/\/$/, '');
 const today = new Date().toISOString().slice(0, 10);
 
 const patternSheet = JSON.parse(fs.readFileSync(patternSheetPath, 'utf8'));
@@ -28,10 +28,8 @@ for (const [topic, groups] of patternSheet) {
 }
 
 const staticRoutes = [
-  { path: '/', changefreq: 'weekly', priority: '1.0' },
-  { path: '/student/patterns', changefreq: 'weekly', priority: '0.9' },
-  { path: '/student/problems', changefreq: 'weekly', priority: '0.9' },
-  { path: '/student/sql', changefreq: 'monthly', priority: '0.9' },
+  { path: '/login', changefreq: 'weekly', priority: '1.0' },
+  { path: '/register', changefreq: 'weekly', priority: '0.9' },
   { path: '/privacy', changefreq: 'yearly', priority: '0.3' },
   { path: '/terms', changefreq: 'yearly', priority: '0.3' }
 ];
@@ -44,16 +42,10 @@ const escapeXml = (str) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
 
-const sitemapUrls = [
-  ...staticRoutes.map(
-    (r) =>
-      `  <url>\n    <loc>${escapeXml(`${siteUrl}${r.path}`)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`
-  ),
-  ...problems.map(
-    (p) =>
-      `  <url>\n    <loc>${escapeXml(`${siteUrl}/problem/${p.slug}`)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`
-  )
-];
+const sitemapUrls = staticRoutes.map(
+  (r) =>
+    `  <url>\n    <loc>${escapeXml(`${siteUrl}${r.path}`)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`
+);
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -62,39 +54,50 @@ ${sitemapUrls.join('\n')}
 `;
 
 const robotsTxt = `User-agent: *
-Allow: /
-Allow: /student/patterns
-Allow: /student/problems
-Allow: /student/sql
-Allow: /problem/
+Allow: /login
+Allow: /register
 Allow: /privacy
 Allow: /terms
 Allow: /llms.txt
+Disallow: /student/
+Disallow: /problem/
 Disallow: /admin/
 Disallow: /api/
-Disallow: /login
-Disallow: /register
-Disallow: /student/profile
-Disallow: /student/messages
-Disallow: /student/contact
-Disallow: /student/revision
-Disallow: /student/bookmarks
-Disallow: /student/progress
 
 User-agent: OAI-SearchBot
-Allow: /
+Allow: /login
+Allow: /register
+Allow: /privacy
+Allow: /terms
+Allow: /llms.txt
 
 User-agent: ChatGPT-User
-Allow: /
+Allow: /login
+Allow: /register
+Allow: /privacy
+Allow: /terms
+Allow: /llms.txt
 
 User-agent: PerplexityBot
-Allow: /
+Allow: /login
+Allow: /register
+Allow: /privacy
+Allow: /terms
+Allow: /llms.txt
 
 User-agent: ClaudeBot
-Allow: /
+Allow: /login
+Allow: /register
+Allow: /privacy
+Allow: /terms
+Allow: /llms.txt
 
 User-agent: Google-Extended
-Allow: /
+Allow: /login
+Allow: /register
+Allow: /privacy
+Allow: /terms
+Allow: /llms.txt
 
 Sitemap: ${siteUrl}/sitemap.xml
 `;
@@ -107,21 +110,20 @@ const topicLines = patternSheet.map(([topic, groups]) => {
 
 const llmsTxt = `# CodePrepX
 
-> Pattern-first Data Structures, Algorithms, and SQL interview preparation platform organizing ${patternSheet.length} DSA topics and ${problems.length} curated practice problems alongside an interactive SQL Queries in Depth reference guide.
+> Pattern-first Data Structures, Algorithms, and SQL interview preparation platform organizing ${patternSheet.length} DSA topics and ${problems.length} curated practice problems alongside an interactive SQL Queries in Depth reference guide. Sign in or register to enter the workspace.
 
-## Core Pages
+## Public Entry Pages
 
-- [Pattern Wise DSA Sheet](${siteUrl}/student/patterns): Complete topic-by-topic curriculum organized by underlying problem-solving pattern with difficulty tags and problem links.
-- [DSA Question Bank](${siteUrl}/student/problems): Searchable index of ${problems.length} DSA problems grouped by topic, subtopic pattern, and Easy/Medium/Hard difficulty progression.
-- [SQL Queries in Depth](${siteUrl}/student/sql): Technical SQL interview field guide covering query execution order, joins, CTEs, subqueries, NULL handling, window functions, and interview query patterns.
+- [Sign In](${siteUrl}/login): Sign in with email, Google, or GitHub to access your DSA Pattern Wise Sheet, SQL Queries in Depth guide, and progress tracker.
+- [Create Account](${siteUrl}/register): Register for a free CodePrepX account.
 - [Privacy Policy](${siteUrl}/privacy): Account, cookie, and data handling disclosures for CodePrepX.
 - [Terms and Conditions](${siteUrl}/terms): Terms governing usage of the CodePrepX platform.
 
-## DSA Topics and Patterns
+## Protected Workspace Curriculum (Requires Sign-In)
 
 ${topicLines.join('\n')}
 
-## SQL Interview Topics Covered
+## SQL Interview Topics Inside Workspace
 
 - Logical query execution order: FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT/OFFSET
 - Filtering and aggregates: SELECT, WHERE, COUNT, SUM, AVG, MIN, MAX, HAVING
@@ -138,4 +140,4 @@ fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf8');
 fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf8');
 fs.writeFileSync(path.join(publicDir, 'llms.txt'), llmsTxt, 'utf8');
 
-console.log(`Generated SEO/GEO files for ${siteUrl}: ${staticRoutes.length + problems.length} URLs in sitemap.xml`);
+console.log(`Generated SEO/GEO files for ${siteUrl}: ${staticRoutes.length} public URLs in sitemap.xml`);

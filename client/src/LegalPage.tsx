@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, FileText, ShieldCheck } from 'lucide-react';
 import { getSiteUrl, usePageSeo } from './seo';
+import { BrandLogo } from './BrandLogo';
 
 type Props = {
   kind: 'privacy' | 'terms';
@@ -40,7 +41,7 @@ export default function LegalPage({ kind, signedIn = false }: Props) {
           </Link>
           <div className="legal-brand">
             <span className="logo">
-              <img src="/logo-mark.svg" alt="CodePrepX" />
+              <BrandLogo label="CodePrepX" />
             </span>
             <b>
               CodePrep<span className="brand-x">X</span>

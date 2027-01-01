@@ -5,6 +5,7 @@ import { api } from './api';
 import { setActiveUserId } from './offlineProgress';
 import { getSiteUrl, usePageSeo } from './seo';
 import { GoogleLogo } from './companyBadges';
+import { BrandLogo } from './BrandLogo';
 
 type User = { id: string; name: string; email?: string; role: string };
 type Props = { register?: boolean; onUser: (user: User) => void };
@@ -80,14 +81,23 @@ export default function AuthPage({ register = false, onUser }: Props) {
       const { data } = await api.post(`/auth/${register ? 'register' : 'login'}`, { name, email, password, confirmPassword: confirm, remember });
       onUser(data.user); setActiveUserId(data.user.id);
       navigate(data.user.role === 'admin' ? '/admin/dashboard' : '/student/dashboard', { replace: true });
-    } catch (err: any) { setError(err.response?.data?.message || 'Could not connect to CodePrepX. Please try again.'); }
+    } catch (err: any) {
+      if (err.response?.data?.message) {
+        setError(err.response.data.message);
+      } else if (typeof window !== 'undefined' && window.location.hostname.endsWith('.workers.dev')) {
+        setError('CodePrepX has moved to codeprepx.dpdns.org. Redirecting...');
+        window.location.replace(`https://codeprepx.dpdns.org${window.location.pathname}${window.location.search}${window.location.hash}`);
+      } else {
+        setError('Could not connect to CodePrepX. Please try again.');
+      }
+    }
     finally { setBusy(false); }
   }
 
   return <main className="auth-screen">
     <section className="auth-layout" aria-label={register ? 'Create a CodePrepX account' : 'Sign in to CodePrepX'}>
       <aside className="auth-story">
-        <Link to="/" className="auth-brand"><span className="auth-brand-icon"><img src="/logo-mark.svg" alt=""/></span><strong>CodePrep<span>X</span><small>SINCE 2026</small></strong></Link>
+        <Link to="/" className="auth-brand"><span className="auth-brand-icon"><BrandLogo/></span><strong>CodePrep<span>X</span><small>SINCE 2026</small></strong></Link>
         <div className="auth-pitch"><span className="auth-kicker">DSA INTERVIEW WORKSPACE</span><h1>{register ? <>Structured DSA<br/>practice <em>by pattern.</em></> : <>Sign in to your<br/>DSA <em>workspace.</em></>}</h1><p>Organize interview prep by topic and pattern, track solved problems, and keep notes per question.</p></div>
         <div className="auth-highlights"><span><Check size={15}/> Learn by pattern</span><span><Check size={15}/> Track your progress</span><span><Check size={15}/> Pick up anytime</span></div>
       </aside>

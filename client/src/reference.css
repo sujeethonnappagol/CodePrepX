@@ -599,7 +599,7 @@ body{min-width:360px;background:#0b1016}
 .app .sidebar .mobile-theme-link{display:none}
 .mobile-nav-brand{display:inline-flex;align-items:center;gap:9px;color:#eef6f8;text-decoration:none;font-size:15px;letter-spacing:-.4px}
 .mobile-nav-brand .logo{width:32px;height:32px;border-radius:10px}
-.mobile-nav-brand .logo img{width:19px;height:19px}
+.mobile-nav-brand .logo img,.mobile-nav-brand .logo svg{display:block;width:19px;height:19px}
 .app.light .mobile-nav-brand{color:#16292d}
 @media(max-width:700px){
   .mobile-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(3,8,10,.68);backdrop-filter:blur(4px)}
@@ -703,7 +703,7 @@ body{min-width:360px;background:#0b1016}
 .legal-back:hover{color:#82e8ef}
 .legal-brand{display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#eef6f8}
 .legal-brand .logo{width:34px;height:34px;display:grid;place-items:center;border:1px solid #18393d;border-radius:10px;background:#061316}
-.legal-brand .logo img{width:20px;height:20px}
+.legal-brand .logo img,.legal-brand .logo svg{display:block;width:20px;height:20px}
 .legal-brand .brand-x{color:#78dce5}
 .legal-card{padding:28px;border:1px solid #1d2e33;border-radius:16px;background:#0b1214;display:grid;gap:22px}
 .legal-title-row{display:flex;align-items:flex-start;gap:14px;padding-bottom:18px;border-bottom:1px solid #1d2e33}

@@ -28,7 +28,8 @@ for (const [topic, groups] of patternSheet) {
 }
 
 const staticRoutes = [
-  { path: '/login', changefreq: 'weekly', priority: '1.0' },
+  { path: '/', changefreq: 'weekly', priority: '1.0' },
+  { path: '/login', changefreq: 'weekly', priority: '0.9' },
   { path: '/register', changefreq: 'weekly', priority: '0.9' },
   { path: '/privacy', changefreq: 'yearly', priority: '0.3' },
   { path: '/terms', changefreq: 'yearly', priority: '0.3' }
@@ -54,17 +55,20 @@ ${sitemapUrls.join('\n')}
 `;
 
 const robotsTxt = `User-agent: *
+Allow: /
 Allow: /login
 Allow: /register
 Allow: /privacy
 Allow: /terms
 Allow: /llms.txt
+Allow: /og-image.png
 Disallow: /student/
 Disallow: /problem/
 Disallow: /admin/
 Disallow: /api/
 
 User-agent: OAI-SearchBot
+Allow: /
 Allow: /login
 Allow: /register
 Allow: /privacy
@@ -72,6 +76,7 @@ Allow: /terms
 Allow: /llms.txt
 
 User-agent: ChatGPT-User
+Allow: /
 Allow: /login
 Allow: /register
 Allow: /privacy
@@ -79,6 +84,7 @@ Allow: /terms
 Allow: /llms.txt
 
 User-agent: PerplexityBot
+Allow: /
 Allow: /login
 Allow: /register
 Allow: /privacy
@@ -86,6 +92,7 @@ Allow: /terms
 Allow: /llms.txt
 
 User-agent: ClaudeBot
+Allow: /
 Allow: /login
 Allow: /register
 Allow: /privacy
@@ -93,6 +100,7 @@ Allow: /terms
 Allow: /llms.txt
 
 User-agent: Google-Extended
+Allow: /
 Allow: /login
 Allow: /register
 Allow: /privacy

@@ -1,15 +1,18 @@
 User-agent: *
+Allow: /
 Allow: /login
 Allow: /register
 Allow: /privacy
 Allow: /terms
 Allow: /llms.txt
+Allow: /og-image.png
 Disallow: /student/
 Disallow: /problem/
 Disallow: /admin/
 Disallow: /api/
 
 User-agent: OAI-SearchBot
+Allow: /
 Allow: /login
 Allow: /register
 Allow: /privacy
@@ -17,6 +20,7 @@ Allow: /terms
 Allow: /llms.txt
 
 User-agent: ChatGPT-User
+Allow: /
 Allow: /login
 Allow: /register
 Allow: /privacy
@@ -24,6 +28,7 @@ Allow: /terms
 Allow: /llms.txt
 
 User-agent: PerplexityBot
+Allow: /
 Allow: /login
 Allow: /register
 Allow: /privacy
@@ -31,6 +36,7 @@ Allow: /terms
 Allow: /llms.txt
 
 User-agent: ClaudeBot
+Allow: /
 Allow: /login
 Allow: /register
 Allow: /privacy
@@ -38,6 +44,7 @@ Allow: /terms
 Allow: /llms.txt
 
 User-agent: Google-Extended
+Allow: /
 Allow: /login
 Allow: /register
 Allow: /privacy

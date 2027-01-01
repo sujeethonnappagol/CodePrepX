@@ -1,9 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Eye, EyeOff, Github, LockKeyhole, Mail } from 'lucide-react';
 import { api } from './api';
 import { setActiveUserId } from './offlineProgress';
-import { usePageSeo } from './seo';
+import { getSiteUrl, usePageSeo } from './seo';
 import { GoogleLogo } from './companyBadges';
 
 type User = { id: string; name: string; email?: string; role: string };
@@ -11,13 +11,47 @@ type Props = { register?: boolean; onUser: (user: User) => void };
 type Providers = { google: boolean; github: boolean };
 
 export default function AuthPage({ register = false, onUser }: Props) {
+  const { pathname } = useLocation();
+  const siteUrl = getSiteUrl();
+  const pagePath = pathname === '/' ? '/' : register ? '/register' : '/login';
   usePageSeo({
-    title: register ? 'Create Account | CodePrepX' : 'CodePrepX | Sign In for Pattern-Wise DSA & SQL Prep',
+    title: register ? 'Create Account | CodePrepX' : 'CodePrepX | DSA & SQL Interview Preparation Workspace',
     description: register
-      ? 'Create a CodePrepX account to access pattern-wise DSA practice sheets, the SQL Queries in Depth guide, bookmarks, and progress tracking.'
-      : 'Sign in or register on CodePrepX to access pattern-wise DSA interview sheets, curated problems, the SQL Queries in Depth guide, and progress tracking.',
-    path: register ? '/register' : '/login',
-    noindex: false
+      ? 'Create a free CodePrepX account to practice pattern-wise DSA problems, study the SQL Queries in Depth guide, and track daily streaks.'
+      : 'CodePrepX (codeprepx.dpdns.org) is a pattern-first DSA and SQL interview preparation platform. Sign in with email, Google, or GitHub to access topics, patterns, and SQL study guides.',
+    path: pagePath,
+    noindex: false,
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: register ? 'Create CodePrepX Account' : 'CodePrepX Sign In',
+        url: `${siteUrl}${pagePath}`,
+        isPartOf: { '@type': 'WebSite', name: 'CodePrepX', url: `${siteUrl}/` }
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'What is CodePrepX?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'CodePrepX (codeprepx.dpdns.org) is a pattern-first Data Structures, Algorithms, and SQL interview preparation platform with curated topics, Easy-Medium-Hard progression, a SQL Queries in Depth guide, bookmarks, personal notes, and streak tracking.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'How do I access CodePrepX DSA sheets and SQL guides?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Sign in or create a free CodePrepX account using email, Google, or GitHub at codeprepx.dpdns.org/login or codeprepx.dpdns.org/register.'
+            }
+          }
+        ]
+      }
+    ]
   });
   const navigate = useNavigate();
   const [name, setName] = useState('');

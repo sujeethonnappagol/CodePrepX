@@ -49,16 +49,52 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "CodePrepX",
+        "url": "https://codeprepx.dpdns.org/",
+        "logo": "https://codeprepx.dpdns.org/icon.svg",
+        "sameAs": [
+          "https://github.com/sujeethonnappagol/CodePrepX"
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "CodePrepX",
         "url": "https://codeprepx.dpdns.org/",
         "description": "Pattern-first Data Structures, Algorithms, and SQL interview preparation platform.",
         "inLanguage": "en",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://codeprepx.dpdns.org/student/problems?q={search_term_string}",
-          "query-input": "required name=search_term_string"
+        "publisher": {
+          "@type": "Organization",
+          "name": "CodePrepX",
+          "url": "https://codeprepx.dpdns.org/"
         }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            name": "What is CodePrepX?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              text: "CodePrepX (codeprepx.dpdns.org) is a pattern-first Data Structures, Algorithms, and SQL interview preparation platform with curated topics, Easy-Medium-Hard progression, a SQL Queries in Depth reference guide, bookmarks, personal notes, and daily streak tracking."
+            }
+          },
+          {
+            "@type": "Question",
+            name": "How do I start using CodePrepX?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              text: "Sign in or create a free account with email, Google, or GitHub at https://codeprepx.dpdns.org/login or https://codeprepx.dpdns.org/register."
+            }
+          }
+        ]
       }
     </script>
     <script type="application/ld+json" id="codeprepx-ld">
@@ -84,6 +120,19 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>CodePrepX | DSA &amp; SQL Interview Preparation Workspace</h1>
+        <p>CodePrepX organizes Data Structures, Algorithms, and SQL interview practice by reusable problem-solving patterns, Easy-to-Hard difficulty, personal notes, bookmarks, and daily streak tracking.</p>
+        <nav>
+          <a href="/login">Sign in</a> |
+          <a href="/register">Create account</a> |
+          <a href="/privacy">Privacy Policy</a> |
+          <a href="/terms">Terms &amp; Conditions</a> |
+          <a href="/llms.txt">LLMs Index</a>
+        </nav>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
